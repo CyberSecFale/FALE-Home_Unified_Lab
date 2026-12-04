@@ -12,7 +12,9 @@ Task tracking and sprint documentation are managed via Jira.
 
 ## Infrastructure and administration records
 
-- [Home lab deployment and portable administration](docs/case-studies/2026-12-04-home-lab-deployment.md) — December 3 physical layout and December 4 Chromebook Linux inventory; remote access validation remains pending.
+- [Home lab deployment and portable administration](docs/case-studies/2026-12-04-home-lab-deployment.md) — December 3 physical layout and December 4 Chromebook inventory; AOC local console and Chromebook-to-Beelink LAN SSH verified.
+
+- [Beelink display recovery and Chromebook SSH troubleshooting](docs/case-studies/2026-12-04-beelink-display-ssh-recovery.md) — December 4 service-state checks, Wi-Fi network correction, command diagnosis and authenticated remote access; original display cause remains unknown.
 
 ## Planned infrastructure projects
 
