@@ -2,11 +2,11 @@
 
 **Physical layout recorded:** December 3, 2026  
 **Portable administration assessment:** December 4, 2026 (Central Time)  
-**Status:** Workstations and network equipment physically arranged; AOC local console and Chromebook-to-Beelink LAN SSH verified December 4. Monitoring deployment and offsite access remain pending.
+**Status:** Workstations and network equipment physically arranged; AOC local console and Chromebook-to-Beelink LAN SSH verified December 4. Zabbix deployment, CPU temperature and initial NVMe health collection were verified later the same day; broader monitoring rollout and offsite access remain pending.
 
 ## Objective
 
-Provide a practical environment for Linux and Windows administration, local AI development, networking, hardware troubleshooting, and security training. Separate the primary compute workloads from the proposed monitoring and portable administration roles.
+Provide a practical environment for Linux and Windows administration, local AI development, networking, hardware troubleshooting, and security training. Separate the primary compute workloads from monitoring and portable administration roles.
 
 ## Workstation roles
 
@@ -14,7 +14,7 @@ Provide a practical environment for Linux and Windows administration, local AI d
 |---|---|---|
 | Linux AI workstation | GPU inference, Linux services, development | Selected services recovered and local inference observed on December 2 |
 | Windows workstation | Windows administration, development and client testing | Physical workstation arrangement documented |
-| Ubuntu mini PC | Additional lab node and proposed centralized monitoring host | Network link correction recorded December 2; AOC console and Chromebook LAN SSH verified December 4; full monitoring readiness pending |
+| Ubuntu mini PC | Lab node and centralized monitoring host | AOC console, Chromebook LAN SSH, Zabbix deployment, CPU temperature and initial NVMe health collection verified December 4 |
 | Flint 2 router | Lab network connectivity | Integrated during December 2 recovery |
 | Acer Chromebook | Portable administration client | Linux environment and tools inventoried; authenticated LAN SSH to the Ubuntu mini PC verified |
 
@@ -47,13 +47,19 @@ The ChromeOS built-in SSH panel restriction remained separate from the Linux cli
 
 See the [Beelink display and SSH case study](2026-12-04-beelink-display-ssh-recovery.md) for the diagnostic sequence, observed results and evidence limits.
 
+## Monitoring implementation — later December 4
+
+Zabbix 8.0 was deployed with PostgreSQL and an Nginx/PHP-FPM frontend using native packages. The default host reported available, a custom CPU temperature item collected a frontend value, and the SMART template began collecting NVMe health readings after an exact-command sudo permission fix. A GPU sensor test also succeeded; its item and explicit SSD temperature confirmation in the frontend remain next.
+
+See the [Zabbix deployment case study](2026-12-04-zabbix-beelink-monitoring.md) for validation evidence and the next-session checkpoint.
+
 ## Next steps and acceptance criteria
 
 - Complete Ubuntu mini PC readiness checks: uptime, failed services, available memory/storage and private-network status. Local console access is verified; controlled-reboot behavior and the portable monitor connection remain to be tested.
 - Identify a supported Chromebook Tailscale installation method and verify enrollment and offsite access separately from the successful local-network SSH session. No security-policy expansion is assumed.
 - Independently compare the SSH host-key fingerprint, verify socket/service startup and reconnection after a controlled reboot, and assess key-based authentication. Preserve restrictive access policies and keep administration ports private.
 - Complete independent backup and isolated restore testing before treating recovery as verified.
-- Implement the [centralized hardware monitoring proposal](../plans/centralized-hardware-monitoring.md) only after server readiness checks; validate each operating system's sensors and alert delivery individually.
+- Continue the [monitoring implementation roadmap](../plans/centralized-hardware-monitoring.md): confirm SSD temperature, create the GPU item, validate notifications and add other hosts individually.
 
 ## Related work
 
@@ -62,4 +68,4 @@ See the [Beelink display and SSH case study](2026-12-04-beelink-display-ssh-reco
 
 ## Evidence boundary
 
-This record summarizes owner-reported physical arrangement and supplied diagnostic observations. No private network addresses, login names, raw screenshots, personal images, router settings, or backup contents are included. AOC local display connectivity and an authenticated Chromebook-to-Beelink LAN SSH session are verified by supplied screenshots. Zabbix installation, Chromebook Tailscale enrollment, offsite access, independent host-key comparison and the original display failure's cause remain unverified.
+This record summarizes owner-reported physical arrangement and supplied diagnostic observations. No private network addresses, login names, raw screenshots, personal images, router settings, or backup contents are included. AOC local display connectivity and an authenticated Chromebook-to-Beelink LAN SSH session are verified by supplied screenshots. Later December 4 evidence verifies Zabbix installation and initial Beelink collection as detailed in the linked monitoring case study. Chromebook Tailscale enrollment, offsite access, independent host-key comparison and the original display failure's cause remain unverified.
