@@ -10,6 +10,10 @@ This repository contains the automation scripts and documentation for the FALE E
 ## Project Management
 Task tracking and sprint documentation are managed via Jira.
 
+## Infrastructure and administration records
+
+- [Home lab deployment and portable administration](docs/case-studies/2026-12-04-home-lab-deployment.md) — December 3 physical layout and December 4 Chromebook Linux inventory; remote access validation remains pending.
+
 ## Planned infrastructure projects
 
 - [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — proposed Zabbix-based NOC dashboard, host telemetry, secure communications and alert validation. Design only; deployment and testing are pending.
