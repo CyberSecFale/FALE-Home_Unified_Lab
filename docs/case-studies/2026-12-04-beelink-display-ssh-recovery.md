@@ -79,7 +79,7 @@ The shell prompt identifies the current machine and is not part of a command. An
 - Record the server's address allocation and consider a DHCP reservation to make future connections predictable.
 - Independently compare the server's host-key fingerprint and assess key-based login.
 - Validate offsite/private-overlay access separately. Chromebook Tailscale enrollment and remote access from outside the lab were not established.
-- Complete server readiness checks before implementing the [centralized hardware monitoring proposal](../plans/centralized-hardware-monitoring.md). Zabbix, a graphical dashboard and alerting remain planned.
+- Follow the [monitoring roadmap](../plans/centralized-hardware-monitoring.md). Later the same day, Zabbix deployment, browser dashboard access, CPU temperature and initial NVMe health collection were verified in a [separate case study](2026-12-04-zabbix-beelink-monitoring.md); additional sensor items, notifications and controlled-reboot validation remain pending.
 
 ## Evidence and documentation boundaries
 
