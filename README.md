@@ -16,6 +16,8 @@ Task tracking and sprint documentation are managed via Jira.
 
 - [Beelink display recovery and Chromebook SSH troubleshooting](docs/case-studies/2026-12-04-beelink-display-ssh-recovery.md) — December 4 service-state checks, Wi-Fi network correction, command diagnosis and authenticated remote access; original display cause remains unknown.
 
-## Planned infrastructure projects
+- [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) — December 4 native installation, CPU temperature collection and NVMe health monitoring verified; GPU item creation, SSD temperature confirmation in the frontend and alert testing remain next.
 
-- [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — proposed Zabbix-based NOC dashboard, host telemetry, secure communications and alert validation. Design only; deployment and testing are pending.
+## Monitoring implementation and roadmap
+
+- [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, remaining sensor work, additional hosts, access controls and notification acceptance tests.
