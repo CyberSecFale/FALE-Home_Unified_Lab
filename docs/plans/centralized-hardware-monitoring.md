@@ -1,56 +1,72 @@
-# Centralized hardware monitoring — design proposal
+# Centralized hardware monitoring — implementation and roadmap
 
-**Status:** Planned; not deployed or tested.  
-**Design recorded:** December 4, 2026 (Central Time).
+**Status:** First-host deployment operational; broader rollout and alert validation in progress.  
+**Design and implementation recorded:** December 4, 2026 (America/Chicago).
+
+[Deployment case study and resume point](../case-studies/2026-12-04-zabbix-beelink-monitoring.md)
 
 ## Objective
 
-Extend the home lab with a small network operations center (NOC) that provides a single view of workstation health, thermal conditions, storage, resource utilization and service availability. The monitoring platform should collect telemetry independently of the local display.
+Provide a central view of workstation health, thermal conditions, storage, resource utilization and service availability. Collection runs independently of the local display. This record began as a design proposal and now separates the verified Beelink deployment from the remaining rollout.
 
-## Proposed architecture
+## Current deployment
 
-Use the existing Ubuntu mini-PC as the monitoring server, subject to a resource and storage capacity check. Evaluate Zabbix server, its database and web frontend. Select a supported release and deployment method only after checking the server environment and official documentation.
+The Beelink Ubuntu server hosts Zabbix 8.0, PostgreSQL, Nginx, PHP-FPM and Zabbix agent 2 using native packages. The frontend is accessible on the lab LAN, and the default host named **Zabbix server** represents the Beelink. Agent collection and the database connection use loopback/local paths.
 
-| Target | Initial metrics | Additional metrics to validate |
+| Target | Verified on December 4 | Remaining work |
 |---|---|---|
-| Ubuntu monitoring server | Uptime, CPU/RAM, storage utilization, agent health | CPU temperature, storage health, database and monitoring service health |
-| Linux AI workstation | Uptime, CPU/RAM, disk utilization | CPU and NVIDIA GPU temperature, NVMe health, selected container and inference service checks |
-| Windows workstation | Uptime, CPU/RAM, storage utilization | CPU/GPU temperature through supported local sensor utilities |
-| Intel macOS laptop | Availability and resource utilization when awake | CPU temperature and fan speed if supported by a suitable local sensor interface |
+| Ubuntu monitoring server | Dashboard access; server available; Linux resource telemetry; CPU temperature in Latest data; SMART discovery and initial NVMe health readings | Confirm SSD temperature in the frontend; create the tested GPU item; custom dashboard, notifications and reboot validation |
+| Linux AI workstation | Earlier workstation recovery is documented separately | Install/configure monitoring; validate CPU and NVIDIA GPU temperature, NVMe health and selected services |
+| Windows workstation | Hardware target identified | Configure agent, secure access and compatible CPU/GPU sensor providers |
+| Intel macOS laptop | Future target identified | Validate availability/resource collection while awake and supported thermal interfaces |
 
-Zabbix agents can report operating-system metrics. Hardware temperature coverage is not assumed: validate sensor availability, permissions, units and reporting behavior separately on each operating system. Candidate collectors include Linux hwmon/lm-sensors, NVIDIA management utilities and a suitable Windows hardware telemetry provider. macOS sensor support requires investigation. Unsupported values must be marked unavailable, not interpreted as zero or healthy.
+The Beelink's GPU sensor test returned 26 °C under the Zabbix account. It is not yet a collecting item. Local SMART output reported 25 °C for the SSD; initial health items are arriving through the SMART template, but its temperature row has not yet been inspected. See the case study for the exact evidence and commands.
+
+Hardware temperature coverage must be validated separately for each operating system. Unsupported or stale data must be distinguishable from a real zero or a healthy measurement.
 
 ## Dashboard and alerts
 
-An AOC 27-inch monitor displayed the Ubuntu server's local text console on December 4; see the [display and SSH verification record](../case-studies/2026-12-04-beelink-display-ssh-recovery.md). A dashboard alongside an administrative terminal remains proposed. No graphical desktop, browser display, Zabbix frontend or split-screen arrangement has been validated.
+The standard Zabbix dashboard is working in a browser. An AOC 27-inch monitor previously displayed the server's local text console; the dedicated rack display and terminal/dashboard split-screen arrangement remain to be validated.
 
-The dashboard should show host availability, telemetry freshness, recent temperatures and resource trends. Configure thresholds after observing baseline readings and reviewing component-specific limits. Use sustained-duration conditions and recovery thresholds to avoid excessive alerting. Separate stale telemetry, planned laptop sleep and maintenance from actual thermal or service incidents.
+The next view should combine CPU, GPU and SSD temperature with host availability and telemetry freshness. Configure custom thresholds after collecting a baseline and reviewing the actual component limits. Use sustained conditions and recovery thresholds, and distinguish planned laptop sleep or maintenance from failures.
 
-## Security and operational controls
+The SMART template supplies built-in triggers. No end-to-end notification delivery or problem/recovery test has been completed.
 
-- Prefer authenticated, encrypted agent communication (TLS certificates or individually generated pre-shared keys), with network access limited to required systems.
-- Keep the web frontend private; use existing approved remote-access controls rather than publishing it to the internet.
-- Run collectors with the minimum necessary privileges; use fixed, narrowly scoped read-only commands for custom sensor items. Do not enable arbitrary remote command execution.
-- Restrict dashboard and administration permissions, keep secrets outside version control, and redact network addresses, identifiers and sensitive logs from portfolio evidence.
-- Define retention and backup policies for configuration and monitoring data. Monitor database growth and the monitoring service itself.
-- Recognize that the monitoring server is a single point of failure; independent availability checks may be considered later.
+## Access and operating controls
 
-## Implementation and verification plan
+The SMART permission fix allows only exact version/discovery commands and read commands for the known NVMe drive. The main agent continues using its service account. New drives or changed command arguments require a deliberate permissions review.
 
-| Phase | Acceptance evidence (not yet collected) |
-|---|---|
-| 1. Server readiness | Confirm server uptime, available memory/storage, supported packages and network connectivity; record deployment choice and rollback steps. |
-| 2. Monitoring platform | Verify dashboard access, healthy server/database processes, restricted access and restart persistence. |
-| 3. First monitored host | Confirm agent data, encrypted communication, correctly timestamped measurements and stale-data handling. |
-| 4. Thermal telemetry | Compare reported CPU/GPU/storage values against local read-only tools during normal workloads; identify unsupported sensors and document units. |
-| 5. Additional hosts | Validate Windows and macOS collectors independently; check behavior during sleep, shutdown and reconnection. |
-| 6. Alerting | Use a safe temporary test threshold or simulated item to verify problem and recovery notifications; do not intentionally overheat equipment. |
-| 7. Documentation and handover | Record sanitized screenshots, configuration choices, test results, limitations and rollback procedures. |
+The following controls remain acceptance work:
 
-No installation, alert delivery, hardware sensor validation, or successful monitoring outcome is claimed in this proposal. Configuration examples and results will be added only after the corresponding tests have been performed.
+- Confirm default administrator password replacement and appropriate frontend roles.
+- Configure browser HTTPS and review host firewall/SSH access while preserving existing authorized administration and services.
+- Configure authenticated, encrypted communication for remote agents, with access limited to required systems.
+- Keep administration private and validate approved offsite access separately.
+- Verify full-stack startup after a controlled reboot.
+- Define configuration/database backups and perform an isolated restore test.
+- Monitor database growth and add an independent availability check, because the monitoring server cannot report its own complete outage.
+
+## Implementation and verification tracker
+
+| Phase | Verified evidence | Still required |
+|---|---|---|
+| Server readiness | Native deployment completed and services were usable | Controlled reboot and remaining readiness checks |
+| Monitoring platform | Database import completed; Nginx/PHP checks passed; frontend installed; server reported running | HTTPS/access review, backups and startup persistence |
+| First host | Linux agent telemetry and green availability | Stale-data handling and remote-agent TLS for future hosts |
+| Thermal telemetry | CPU value in frontend; GPU agent test; SSD temperature in local SMART output | GPU item and explicit SSD frontend temperature confirmation |
+| Storage health | Restricted SMART permissions, successful discovery, linked template and populated health items | Review collected history and validate trigger behavior safely |
+| Additional hosts | Planned | Independent Windows, Linux workstation and macOS validation |
+| Notifications | Planned; template triggers available | Select channel and verify problem/recovery delivery using a safe test |
+| Documentation | Deployment case study and public portfolio updated | Record subsequent outcomes without credentials or private identifiers |
+
+Do not intentionally overheat equipment to test an alert. Use a temporary safe threshold or a simulated item and restore the production setting after validation.
+
+## Next session
+
+Start with the case study's [resume point](../case-studies/2026-12-04-zabbix-beelink-monitoring.md#resume-point): inspect SSD temperature in Latest data, add the GPU item, and then build the combined thermal view.
 
 ## References
 
 - [Zabbix agent overview](https://www.zabbix.com/documentation/current/en/manual/concepts/agent)
 - [Zabbix encryption and security](https://www.zabbix.com/documentation/current/en/manual/security)
-- [Zabbix Windows agent configuration](https://www.zabbix.com/documentation/current/en/manual/concepts/agent/agentd_params_win)
+- [SMART integration](https://www.zabbix.com/integrations/smart)
