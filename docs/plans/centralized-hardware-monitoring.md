@@ -22,7 +22,7 @@ Zabbix agents can report operating-system metrics. Hardware temperature coverage
 
 ## Dashboard and alerts
 
-Proposed display: a dedicated monitor connected to the Ubuntu server, with a dashboard and administrative terminal available side by side or in separate windows. Display choice and installation remain unverified.
+An AOC 27-inch monitor displayed the Ubuntu server's local text console on December 4; see the [display and SSH verification record](../case-studies/2026-12-04-beelink-display-ssh-recovery.md). A dashboard alongside an administrative terminal remains proposed. No graphical desktop, browser display, Zabbix frontend or split-screen arrangement has been validated.
 
 The dashboard should show host availability, telemetry freshness, recent temperatures and resource trends. Configure thresholds after observing baseline readings and reviewing component-specific limits. Use sustained-duration conditions and recovery thresholds to avoid excessive alerting. Separate stale telemetry, planned laptop sleep and maintenance from actual thermal or service incidents.
 

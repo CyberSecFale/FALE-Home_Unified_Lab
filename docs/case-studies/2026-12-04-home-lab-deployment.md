@@ -2,7 +2,7 @@
 
 **Physical layout recorded:** December 3, 2026  
 **Portable administration assessment:** December 4, 2026 (Central Time)  
-**Status:** Workstations and network equipment physically arranged; monitoring platform and additional remote access remain pending.
+**Status:** Workstations and network equipment physically arranged; AOC local console and Chromebook-to-Beelink LAN SSH verified December 4. Monitoring deployment and offsite access remain pending.
 
 ## Objective
 
@@ -14,11 +14,11 @@ Provide a practical environment for Linux and Windows administration, local AI d
 |---|---|---|
 | Linux AI workstation | GPU inference, Linux services, development | Selected services recovered and local inference observed on December 2 |
 | Windows workstation | Windows administration, development and client testing | Physical workstation arrangement documented |
-| Ubuntu mini PC | Additional lab node and proposed centralized monitoring host | Network link correction recorded December 2; monitoring readiness not yet established |
+| Ubuntu mini PC | Additional lab node and proposed centralized monitoring host | Network link correction recorded December 2; AOC console and Chromebook LAN SSH verified December 4; full monitoring readiness pending |
 | Flint 2 router | Lab network connectivity | Integrated during December 2 recovery |
-| Acer Chromebook | Candidate portable administration client | Linux environment inventoried; Git and SSH client verified |
+| Acer Chromebook | Portable administration client | Linux environment and tools inventoried; authenticated LAN SSH to the Ubuntu mini PC verified |
 
-The December 3 layout includes dedicated workstation displays, an additional display for mixed computer/console use, a separate educational viewing display, and a rack for network and server equipment. Physical placement is not proof of service availability. The portable monitor connection remained unresolved; an alternate monitor was proposed but its successful server connection is not yet documented.
+The December 3 layout includes dedicated workstation displays, an additional display for mixed computer/console use, a separate educational viewing display, and a rack for network and server equipment. Physical placement alone is not proof of service availability. A December 4 follow-up confirmed the AOC 27-inch monitor displaying the Ubuntu mini PC's local console. The Arzopa portable monitor worked on LENNY, but its connection to the Beelink remains unverified; the cause of the original no-video condition was not established.
 
 ## Portable administration assessment — December 4
 
@@ -39,11 +39,19 @@ The Chromebook uses a virtualized Debian Linux environment within ChromeOS. The 
 
 The available resources support a lightweight administration role rather than a local model-serving or monitoring-server role. Virtualization may restrict physical hardware sensor visibility. The guest reported a CPU vulnerability status requiring further host-level investigation; no firmware diagnosis or mitigation success is claimed from guest output alone.
 
+## Follow-up verification — December 4
+
+The Chromebook connected to the Beelink through its Linux OpenSSH client after server checks, switching from Spectrum Wi-Fi to the Flint 2 lab Wi-Fi, and correcting the destination syntax. The final screenshot shows successful password authentication, the server's Ubuntu login banner and a remote shell.
+
+The ChromeOS built-in SSH panel restriction remained separate from the Linux client path. The server's SSH service changed from `inactive` to `active` after an explicit start; its earlier socket/listener state was not captured. Independent host-key fingerprint comparison, restart persistence and offsite access were not verified.
+
+See the [Beelink display and SSH case study](2026-12-04-beelink-display-ssh-recovery.md) for the diagnostic sequence, observed results and evidence limits.
+
 ## Next steps and acceptance criteria
 
-- Confirm the Ubuntu mini PC boots normally, verify uptime, failed services, memory, storage and private-network status, and resolve the local display connection.
-- Identify a supported Chromebook Tailscale installation method; verify account enrollment and network access before testing SSH against authorized destinations. No security-policy expansion is assumed.
-- Validate SSH connectivity and host keys; preserve restrictive access policies, use individual credentials, and do not expose administration ports publicly.
+- Complete Ubuntu mini PC readiness checks: uptime, failed services, available memory/storage and private-network status. Local console access is verified; controlled-reboot behavior and the portable monitor connection remain to be tested.
+- Identify a supported Chromebook Tailscale installation method and verify enrollment and offsite access separately from the successful local-network SSH session. No security-policy expansion is assumed.
+- Independently compare the SSH host-key fingerprint, verify socket/service startup and reconnection after a controlled reboot, and assess key-based authentication. Preserve restrictive access policies and keep administration ports private.
 - Complete independent backup and isolated restore testing before treating recovery as verified.
 - Implement the [centralized hardware monitoring proposal](../plans/centralized-hardware-monitoring.md) only after server readiness checks; validate each operating system's sensors and alert delivery individually.
 
@@ -54,4 +62,4 @@ The available resources support a lightweight administration role rather than a 
 
 ## Evidence boundary
 
-This record summarizes owner-reported physical arrangement and supplied diagnostic observations. No private network addresses, login names, raw screenshots, personal images, router settings, or backup contents are included. Installation of Zabbix, successful Chromebook enrollment and remote administration, and final server display connectivity remain unverified.
+This record summarizes owner-reported physical arrangement and supplied diagnostic observations. No private network addresses, login names, raw screenshots, personal images, router settings, or backup contents are included. AOC local display connectivity and an authenticated Chromebook-to-Beelink LAN SSH session are verified by supplied screenshots. Zabbix installation, Chromebook Tailscale enrollment, offsite access, independent host-key comparison and the original display failure's cause remain unverified.
