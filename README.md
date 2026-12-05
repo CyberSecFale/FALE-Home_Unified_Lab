@@ -18,6 +18,8 @@ Task tracking and sprint documentation are managed via Jira.
 
 - [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) — December 4 native installation, CPU temperature collection and NVMe health monitoring verified; GPU item creation, SSD temperature confirmation in the frontend and alert testing remain next.
 
+- [Beelink local monitoring console and session closeout](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) — December 5 UTC checkpoint: local Xfce desktop, Zabbix/terminal split screen and mouse-operated screenshots verified; login entries configured, persistence tests pending.
+
 ## Monitoring implementation and roadmap
 
 - [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, remaining sensor work, additional hosts, access controls and notification acceptance tests.
