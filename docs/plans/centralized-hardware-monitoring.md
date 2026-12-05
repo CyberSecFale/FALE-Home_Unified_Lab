@@ -2,7 +2,9 @@
 
 **Status:** First-host deployment operational; broader rollout and alert validation in progress.  
 **Design and implementation recorded:** December 4, 2026 (America/Chicago).  
-**Latest closeout:** December 5, 2026 (UTC).
+**Latest closeout:** December 5, 2026 (America/Chicago).
+
+[December 5 reliability and storage follow-up](../case-studies/2026-12-05-beelink-reliability-storage.md) — controlled reboot and Zabbix service persistence verified; recurring unsafe shutdown investigation open. This later record supersedes earlier pending reboot checks.
 
 [Deployment case study and resume point](../case-studies/2026-12-04-zabbix-beelink-monitoring.md)
 
@@ -27,7 +29,7 @@ Hardware temperature coverage must be validated separately for each operating sy
 
 ## Dashboard and alerts
 
-The AOC 27-inch monitor now displays a local Xfce session on the Beelink, with the Zabbix browser on the left and a terminal on the right. Mouse-operated screenshot capture works. Display blanking and DPMS are disabled in the current session, and three login startup entries are enabled. Fresh-login execution, window-position restoration, idle locking and reboot persistence remain untested. See the [local console closeout](../case-studies/2026-12-05-beelink-local-monitoring-console.md).
+The AOC 27-inch monitor now displays a local Xfce session on the Beelink, with the Zabbix browser on the left and a terminal on the right. Mouse-operated screenshot capture works. Display blanking and DPMS are disabled in the current session, and three login startup entries are enabled. Fresh-login application startup, portrait desktop and disabled DPMS were verified after a controlled reboot; exact window positioning, portrait login and idle locking remain pending. See the [local console closeout](../case-studies/2026-12-05-beelink-local-monitoring-console.md).
 
 The next view should combine CPU, GPU and SSD temperature with host availability and telemetry freshness. Configure custom thresholds after collecting a baseline and reviewing the actual component limits. Use sustained conditions and recovery thresholds, and distinguish planned laptop sleep or maintenance from failures.
 
@@ -43,7 +45,7 @@ The following controls remain acceptance work:
 - Configure browser HTTPS and review host firewall/SSH access while preserving existing authorized administration and services.
 - Configure authenticated, encrypted communication for remote agents, with access limited to required systems.
 - Keep administration private and validate approved offsite access separately.
-- Verify full-stack startup after a controlled reboot.
+- Zabbix server startup and dashboard availability passed a controlled reboot; broader recovery and recurring power interruption investigation remain open.
 - Define configuration/database backups and perform an isolated restore test.
 - Monitor database growth and add an independent availability check, because the monitoring server cannot report its own complete outage.
 
@@ -51,12 +53,12 @@ The following controls remain acceptance work:
 
 | Phase | Verified evidence | Still required |
 |---|---|---|
-| Server readiness | Native deployment completed and services were usable | Controlled reboot and remaining readiness checks |
-| Monitoring platform | Database import completed; Nginx/PHP checks passed; frontend installed; server reported running | HTTPS/access review, backups and startup persistence |
+| Server readiness | Native deployment completed and services were usable | Controlled reboot passed; recurring unsafe shutdown root cause remains open |
+| Monitoring platform | Database import completed; Nginx/PHP checks passed; frontend installed; server reported running | HTTPS/access review, backups and broader recovery checks; Zabbix startup persistence verified |
 | First host | Linux agent telemetry and green availability | Stale-data handling and remote-agent TLS for future hosts |
 | Thermal telemetry | CPU value in frontend; GPU agent test; SSD temperature in local SMART output | GPU item and explicit SSD frontend temperature confirmation |
 | Storage health | Restricted SMART permissions, successful discovery, linked template and populated health items | Review collected history and validate trigger behavior safely |
-| Local rack display | Xfce, browser/terminal split screen and screenshot button verified; login entries enabled | Fresh-login execution, window placement, idle behavior and clock/widget review |
+| Local rack display | Xfce, browser/terminal split screen and screenshot button verified; login entries enabled | Fresh-login execution verified; window placement, portrait login, idle locking and widget review pending |
 | Additional hosts | Planned | Independent Windows, Linux workstation and macOS validation; assess Chromebook guest limitations separately |
 | Notifications | Planned; template triggers available | Select channel and verify problem/recovery delivery using a safe test |
 | Documentation | Deployment case study and public portfolio updated | Record subsequent outcomes without credentials or private identifiers |
@@ -65,7 +67,7 @@ Do not intentionally overheat equipment to test an alert. Use a temporary safe t
 
 ## Next session
 
-Start with the [console resume checklist](../case-studies/2026-12-05-beelink-local-monitoring-console.md#resume-checklist): verify login startup and display behavior. Then inspect SSD temperature in Latest data, add the GPU item and build the combined thermal view. Review the observed package/account-change alerts and validate notifications before adding more hosts.
+Start by verifying SSH socket/listener and authenticated remote access for the open interruption incident. Keep external storage deployment deferred. Then inspect SSD temperature in Latest data, add the GPU item and build the combined thermal view. Review the observed package/account-change alerts and validate notifications before adding more hosts.
 
 ## References
 
