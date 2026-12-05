@@ -1,7 +1,8 @@
 # Centralized hardware monitoring — implementation and roadmap
 
 **Status:** First-host deployment operational; broader rollout and alert validation in progress.  
-**Design and implementation recorded:** December 4, 2026 (America/Chicago).
+**Design and implementation recorded:** December 4, 2026 (America/Chicago).  
+**Latest closeout:** December 5, 2026 (UTC).
 
 [Deployment case study and resume point](../case-studies/2026-12-04-zabbix-beelink-monitoring.md)
 
@@ -26,7 +27,7 @@ Hardware temperature coverage must be validated separately for each operating sy
 
 ## Dashboard and alerts
 
-The standard Zabbix dashboard is working in a browser. An AOC 27-inch monitor previously displayed the server's local text console; the dedicated rack display and terminal/dashboard split-screen arrangement remain to be validated.
+The AOC 27-inch monitor now displays a local Xfce session on the Beelink, with the Zabbix browser on the left and a terminal on the right. Mouse-operated screenshot capture works. Display blanking and DPMS are disabled in the current session, and three login startup entries are enabled. Fresh-login execution, window-position restoration, idle locking and reboot persistence remain untested. See the [local console closeout](../case-studies/2026-12-05-beelink-local-monitoring-console.md).
 
 The next view should combine CPU, GPU and SSD temperature with host availability and telemetry freshness. Configure custom thresholds after collecting a baseline and reviewing the actual component limits. Use sustained conditions and recovery thresholds, and distinguish planned laptop sleep or maintenance from failures.
 
@@ -55,7 +56,8 @@ The following controls remain acceptance work:
 | First host | Linux agent telemetry and green availability | Stale-data handling and remote-agent TLS for future hosts |
 | Thermal telemetry | CPU value in frontend; GPU agent test; SSD temperature in local SMART output | GPU item and explicit SSD frontend temperature confirmation |
 | Storage health | Restricted SMART permissions, successful discovery, linked template and populated health items | Review collected history and validate trigger behavior safely |
-| Additional hosts | Planned | Independent Windows, Linux workstation and macOS validation |
+| Local rack display | Xfce, browser/terminal split screen and screenshot button verified; login entries enabled | Fresh-login execution, window placement, idle behavior and clock/widget review |
+| Additional hosts | Planned | Independent Windows, Linux workstation and macOS validation; assess Chromebook guest limitations separately |
 | Notifications | Planned; template triggers available | Select channel and verify problem/recovery delivery using a safe test |
 | Documentation | Deployment case study and public portfolio updated | Record subsequent outcomes without credentials or private identifiers |
 
@@ -63,7 +65,7 @@ Do not intentionally overheat equipment to test an alert. Use a temporary safe t
 
 ## Next session
 
-Start with the case study's [resume point](../case-studies/2026-12-04-zabbix-beelink-monitoring.md#resume-point): inspect SSD temperature in Latest data, add the GPU item, and then build the combined thermal view.
+Start with the [console resume checklist](../case-studies/2026-12-05-beelink-local-monitoring-console.md#resume-checklist): verify login startup and display behavior. Then inspect SSD temperature in Latest data, add the GPU item and build the combined thermal view. Review the observed package/account-change alerts and validate notifications before adding more hosts.
 
 ## References
 

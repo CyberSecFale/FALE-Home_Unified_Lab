@@ -72,6 +72,12 @@ The shell prompt identifies the current machine and is not part of a command. An
 - The final login banner reported 33.5 °C, 2% memory use and 10.9% root-filesystem use. These are point-in-time banner readings, not validated sensor telemetry or a full server-readiness assessment.
 - The client accepted the host key and completed password authentication. An independent fingerprint comparison was not documented, so verified host-key identity and key-based authentication are not claimed.
 
+## Later recurrence and local desktop — December 5 UTC
+
+The Chromebook later timed out connecting to SSH after automatically joining the upstream household Wi-Fi. The Beelink still had its expected address, and a local listener check showed IPv4 and IPv6 port 22 listeners. Removing the unwanted saved Wi-Fi connection and returning to Flint 2 restored authenticated access. This supports client network selection as the immediate obstacle; detailed router routing/filtering was not inspected.
+
+The Beelink also gained a working local Xfce desktop, Zabbix/terminal split screen and screenshot button. See the [console closeout](2026-12-05-beelink-local-monitoring-console.md); original video-failure attribution and controlled-reboot validation remain unresolved.
+
 ## Remaining work
 
 - Identify the original display failure if it recurs, and test the Arzopa directly with the Beelink.

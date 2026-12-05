@@ -14,7 +14,7 @@ Provide a practical environment for Linux and Windows administration, local AI d
 |---|---|---|
 | Linux AI workstation | GPU inference, Linux services, development | Selected services recovered and local inference observed on December 2 |
 | Windows workstation | Windows administration, development and client testing | Physical workstation arrangement documented |
-| Ubuntu mini PC | Lab node and centralized monitoring host | AOC console, Chromebook LAN SSH, Zabbix deployment, CPU temperature and initial NVMe health collection verified December 4 |
+| Ubuntu mini PC | Lab node and centralized monitoring host | Zabbix, CPU temperature and initial NVMe health verified December 4; local Xfce dashboard/terminal display and screenshots verified at the December 5 UTC closeout |
 | Flint 2 router | Lab network connectivity | Integrated during December 2 recovery |
 | Acer Chromebook | Portable administration client | Linux environment and tools inventoried; authenticated LAN SSH to the Ubuntu mini PC verified |
 
@@ -52,6 +52,12 @@ See the [Beelink display and SSH case study](2026-12-04-beelink-display-ssh-reco
 Zabbix 8.0 was deployed with PostgreSQL and an Nginx/PHP-FPM frontend using native packages. The default host reported available, a custom CPU temperature item collected a frontend value, and the SMART template began collecting NVMe health readings after an exact-command sudo permission fix. A GPU sensor test also succeeded; its item and explicit SSD temperature confirmation in the frontend remain next.
 
 See the [Zabbix deployment case study](2026-12-04-zabbix-beelink-monitoring.md) for validation evidence and the next-session checkpoint.
+
+## Local rack console — December 5 UTC follow-up
+
+A second Chromebook SSH timeout was resolved after correcting an automatic switch to the upstream household Wi-Fi. The owner removed that saved network and retained the Flint 2 connection. The Beelink then received Xfce, LightDM and Firefox. The AOC displayed the Zabbix dashboard beside a local terminal, and a screenshot panel button produced a direct desktop capture. Three login startup entries are enabled; their execution after login and full-stack reboot recovery have not yet been tested.
+
+See the [local console closeout](2026-12-05-beelink-local-monitoring-console.md) for the observed result and resume checklist.
 
 ## Next steps and acceptance criteria
 

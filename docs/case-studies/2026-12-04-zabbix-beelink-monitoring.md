@@ -2,7 +2,7 @@
 
 **Work date:** December 4, 2026 (America/Chicago)  
 **Owner:** Bobby Falero · FALE Network Solutions  
-**Status:** Zabbix is running on the Beelink. CPU temperature and NVMe health collection are verified; GPU item creation, SSD temperature confirmation in the frontend and notification testing remain next.
+**Status:** Zabbix is running on the Beelink. CPU temperature and initial NVMe health collection are verified. The December 5 UTC follow-up also verifies a local AOC desktop with a dashboard/terminal split screen and mouse-operated screenshots; login persistence, remaining sensor items and notification testing are pending.
 
 [Lab overview](../../README.md) · [Monitoring roadmap](../plans/centralized-hardware-monitoring.md) · [Earlier console and SSH recovery](2026-12-04-beelink-display-ssh-recovery.md)
 
@@ -27,7 +27,7 @@ The evidence comes from terminal output and frontend screenshots supplied during
 | Existing templates | `Linux by Zabbix agent` and `Zabbix server health` |
 | Added template | `SMART by Zabbix agent 2` using passive checks |
 | Sensor utilities | lm-sensors and smartmontools 7.5 |
-| Display settings | America/Chicago time zone and dark theme |
+| Display settings | Dark theme; America/Chicago selected during setup, but the later local dashboard showed UTC and needs a clock/widget review |
 
 The initial database-creation command failed because its owner role did not exist. Creating the role first resolved that dependency. The schema import completed with `ON_ERROR_STOP=1` and a final `COMMIT`; querying `dbversion` returned mandatory and optional versions of `8000000`.
 
@@ -107,7 +107,13 @@ This permits version checks, discovery and reads for the identified drive. It gr
 
 After the edit, `visudo -c` reported a successful parse and the same discovery test returned the NVMe device. The passive SMART template was then added alongside the existing templates. The final frontend evidence showed populated entries for device model, critical warning `0`, exit status `0` and media errors `0`. The full serial number and raw discovery output are excluded from this public record.
 
+## Local display follow-up — December 5 UTC
+
+The Beelink now drives its AOC monitor directly through Xfce and LightDM, with Firefox on the left and a local terminal on the right. Screenshot capture works through a panel button. Current-session blanking and DPMS are disabled; three login startup entries are enabled, with fresh-login and reboot verification pending. The [console closeout](2026-12-05-beelink-local-monitoring-console.md) records the network reconnection, commands, evidence and full resume checklist.
+
 ## Resume point
+
+First complete the console closeout's startup and display checks; then resume telemetry work below.
 
 1. In **Monitoring → Latest data**, select the Beelink host (currently named **Zabbix server**), replace the `nvme0` name filter with `temperature`, and verify the SSD temperature row alongside the existing CPU item.
 2. Create the GPU temperature item using the already-tested `sensor[amdgpu-pci-6500,temp1]` key, Numeric (float), °C and a one-minute interval; verify an actual frontend value.
@@ -115,7 +121,7 @@ After the edit, `visudo -c` reported a successful parse and the same discovery t
 4. Add the Windows workstation, then the Linux AI workstation and Intel Mac, validating each platform's sensor provider independently.
 5. Complete the monitoring roadmap's operational checks: access controls, HTTPS, remote-agent TLS, startup persistence, backups and an independent availability check.
 
-The latest screenshot was captured around 4:37 p.m. Central Time. This is a session checkpoint, not a duration or a claim that all monitoring work is finished.
+The initial SMART checkpoint was captured around 4:37 p.m. Central Time on December 4. The linked console follow-up records the later December 5 UTC closeout. These are milestones, not a duration or a claim that all monitoring work is finished.
 
 ## Evidence boundary
 
