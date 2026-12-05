@@ -20,6 +20,8 @@ Task tracking and sprint documentation are managed via Jira.
 
 - [Beelink local monitoring console and session closeout](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) — December 5 UTC checkpoint: local Xfce desktop, Zabbix/terminal split screen and mouse-operated screenshots verified; login entries configured, persistence tests pending.
 
+- [Beelink reliability, service recovery and storage qualification](docs/case-studies/2026-12-05-beelink-reliability-storage.md) — December 5 controlled reboot and Zabbix startup verified; recurring unsafe interruption remains open; NAS and backup deployment deferred.
+
 ## Monitoring implementation and roadmap
 
 - [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, remaining sensor work, additional hosts, access controls and notification acceptance tests.
