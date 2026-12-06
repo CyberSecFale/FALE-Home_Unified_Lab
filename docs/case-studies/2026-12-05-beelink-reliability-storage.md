@@ -1,5 +1,7 @@
 # Beelink reliability, service recovery and storage qualification
 
+> **Later verification — December 5 (Central Time):** [Monitoring, alerts, and database recovery](2026-12-05-beelink-alerts-backup-recovery.md) records verified CPU/GPU/NVMe readings, post-reboot SSH, portrait login positioning, problem/recovery emails, and isolated Zabbix database restoration. Pending lists below describe this earlier checkpoint. Power-interruption investigation, external storage qualification, and a complete service rebuild remain open.
+
 **Work date:** December 5, 2026 (America/Chicago)  
 **Project:** Operation LENNY / FALE Home Unified Lab  
 **Status:** Service recovery verified; recurring interruption investigation open.  

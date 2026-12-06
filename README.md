@@ -16,12 +16,14 @@ Task tracking and sprint documentation are managed via Jira.
 
 - [Beelink display recovery and Chromebook SSH troubleshooting](docs/case-studies/2026-12-04-beelink-display-ssh-recovery.md) — December 4 service-state checks, Wi-Fi network correction, command diagnosis and authenticated remote access; original display cause remains unknown.
 
-- [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) — December 4 native installation, CPU temperature collection and NVMe health monitoring verified; GPU item creation, SSD temperature confirmation in the frontend and alert testing remain next.
+- [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) — December 4 native installation, CPU temperature collection and NVMe health monitoring verified; initial checkpoint; later temperature and alert verification is recorded below.
 
-- [Beelink local monitoring console and session closeout](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) — December 5 UTC checkpoint: local Xfce desktop, Zabbix/terminal split screen and mouse-operated screenshots verified; login entries configured, persistence tests pending.
+- [Beelink local monitoring console and session closeout](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) — December 5 UTC checkpoint: local Xfce desktop, Zabbix/terminal split screen and mouse-operated screenshots verified; login entries configured at that checkpoint; later portrait login positioning is recorded below.
 
-- [Beelink reliability, service recovery and storage qualification](docs/case-studies/2026-12-05-beelink-reliability-storage.md) — December 5 controlled reboot and Zabbix startup verified; recurring unsafe interruption remains open; NAS and backup deployment deferred.
+- [Beelink reliability, service recovery and storage qualification](docs/case-studies/2026-12-05-beelink-reliability-storage.md) — December 5 controlled reboot and Zabbix startup verified; recurring unsafe interruption remains open; external storage and NAS qualification remain deferred.
+
+- [Beelink monitoring, email alerts, and database recovery](docs/case-studies/2026-12-05-beelink-alerts-backup-recovery.md) — December 5 CPU/GPU/NVMe readings, post-reboot SSH, portrait login layout, automatic problem/recovery emails, two backup copies, and isolated PostgreSQL restoration verified; complete service rebuild remains untested.
 
 ## Monitoring implementation and roadmap
 
-- [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, remaining sensor work, additional hosts, access controls and notification acceptance tests.
+- [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, alerts and database recovery alongside remaining thresholds, additional hosts, access controls and backup scheduling.

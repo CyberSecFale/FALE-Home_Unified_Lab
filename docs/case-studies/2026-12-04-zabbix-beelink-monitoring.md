@@ -1,5 +1,7 @@
 # Zabbix deployment, CPU temperature and NVMe health monitoring
 
+> **Later verification — December 5 (Central Time):** [Monitoring, alerts, and database recovery](2026-12-05-beelink-alerts-backup-recovery.md) records verified CPU/GPU/NVMe readings, post-reboot SSH, portrait login positioning, problem/recovery emails, and isolated Zabbix database restoration. Pending lists below describe this earlier checkpoint. Power-interruption investigation, external storage qualification, and a complete service rebuild remain open.
+
 **Work date:** December 4, 2026 (America/Chicago)  
 **Owner:** Bobby Falero · FALE Network Solutions  
 **Status:** Zabbix is running on the Beelink. CPU temperature and initial NVMe health collection are verified. The December 5 UTC follow-up also verifies a local AOC desktop with a dashboard/terminal split screen and mouse-operated screenshots; login persistence, remaining sensor items and notification testing are pending.
