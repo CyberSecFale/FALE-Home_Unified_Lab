@@ -1,5 +1,7 @@
 # Beelink local monitoring console and session closeout
 
+> **Later verification — December 5 (Central Time):** [Monitoring, alerts, and database recovery](2026-12-05-beelink-alerts-backup-recovery.md) records verified CPU/GPU/NVMe readings, post-reboot SSH, portrait login positioning, problem/recovery emails, and isolated Zabbix database restoration. Pending lists below describe this earlier checkpoint. Power-interruption investigation, external storage qualification, and a complete service rebuild remain open.
+
 **Closeout recorded:** December 5, 2026 (UTC), continuing the December 4 deployment.  
 **Owner:** Bobby Falero, FALE Network Solutions  
 **Result:** The Beelink now drives the AOC monitor with a local Xfce desktop, a Zabbix browser window on the left and a terminal on the right. Mouse-operated screenshots work. Login startup entries are configured; a fresh-login and controlled-reboot test remain pending.
