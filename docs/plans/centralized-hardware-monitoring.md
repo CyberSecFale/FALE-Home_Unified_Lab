@@ -1,76 +1,87 @@
 # Centralized hardware monitoring — implementation and roadmap
 
-**Status:** First-host deployment operational; broader rollout and alert validation in progress.  
+**Status:** First-host monitoring, problem/recovery email delivery, and isolated Zabbix database restoration verified; broader rollout and operational hardening remain open.  
 **Design and implementation recorded:** December 4, 2026 (America/Chicago).  
-**Latest closeout:** December 5, 2026 (America/Chicago).
+**Latest verification:** December 5, 2026 (America/Chicago).
 
-[December 5 reliability and storage follow-up](../case-studies/2026-12-05-beelink-reliability-storage.md) — controlled reboot and Zabbix service persistence verified; recurring unsafe shutdown investigation open. This later record supersedes earlier pending reboot checks.
+[Latest verification: monitoring, alerts, and database recovery](../case-studies/2026-12-05-beelink-alerts-backup-recovery.md)
 
-[Deployment case study and resume point](../case-studies/2026-12-04-zabbix-beelink-monitoring.md)
+[Earlier reliability and storage investigation](../case-studies/2026-12-05-beelink-reliability-storage.md) · [Original deployment](../case-studies/2026-12-04-zabbix-beelink-monitoring.md)
 
 ## Objective
 
-Provide a central view of workstation health, thermal conditions, storage, resource utilization and service availability. Collection runs independently of the local display. This record began as a design proposal and now separates the verified Beelink deployment from the remaining rollout.
+Provide a central view of workstation health, temperatures, storage, resource utilization, and service availability. Collection runs independently of the local display. This roadmap records the current acceptance state; earlier case studies preserve their dated checkpoints.
 
 ## Current deployment
 
-The Beelink Ubuntu server hosts Zabbix 8.0, PostgreSQL, Nginx, PHP-FPM and Zabbix agent 2 using native packages. The frontend is accessible on the lab LAN, and the default host named **Zabbix server** represents the Beelink. Agent collection and the database connection use loopback/local paths.
+The Beelink Ubuntu server hosts Zabbix 8.0, PostgreSQL 18, Nginx, PHP-FPM, and Zabbix agent 2 using native packages.
 
-| Target | Verified on December 4 | Remaining work |
+| Target | Verified evidence | Remaining work |
 |---|---|---|
-| Ubuntu monitoring server | Dashboard access; server available; Linux resource telemetry; CPU temperature in Latest data; SMART discovery and initial NVMe health readings | Confirm SSD temperature in the frontend; create the tested GPU item; custom dashboard, notifications and reboot validation |
-| Linux AI workstation | Earlier workstation recovery is documented separately | Install/configure monitoring; validate CPU and NVIDIA GPU temperature, NVMe health and selected services |
-| Windows workstation | Hardware target identified | Configure agent, secure access and compatible CPU/GPU sensor providers |
+| Ubuntu monitoring server | Linux telemetry; CPU, GPU, and NVMe temperatures in Latest data; initial SMART health collection; post-reboot SSH access; portrait login layout; problem/recovery emails; database backup and isolated restore | Thermal thresholds, stale-data handling, complete service rebuild, access review, recurring backups, and independent availability monitoring |
+| Linux AI workstation | Earlier workstation recovery documented; used successfully for the isolated Zabbix database restore | Install/configure monitoring; validate CPU and NVIDIA GPU temperatures, NVMe health, and selected services |
+| Windows workstation | Used for authenticated LAN and Tailscale SSH checks after the Beelink reboot | Configure agent, secure access, and compatible CPU/GPU sensor providers |
 | Intel macOS laptop | Future target identified | Validate availability/resource collection while awake and supported thermal interfaces |
 
-The Beelink's GPU sensor test returned 26 °C under the Zabbix account. It is not yet a collecting item. Local SMART output reported 25 °C for the SSD; initial health items are arriving through the SMART template, but its temperature row has not yet been inspected. See the case study for the exact evidence and commands.
+The GPU item collected a scheduled reading, and the existing SMART item supplied the NVMe temperature. Readings had different ages; a one-minute GPU interval does not establish the NVMe polling cadence. Individual readings do not establish a sustained thermal baseline.
 
-Hardware temperature coverage must be validated separately for each operating system. Unsupported or stale data must be distinguishable from a real zero or a healthy measurement.
+Hardware sensor coverage must be validated separately for each operating system. Unsupported or stale data must be distinguishable from a real zero or a healthy measurement.
 
 ## Dashboard and alerts
 
-The AOC 27-inch monitor now displays a local Xfce session on the Beelink, with the Zabbix browser on the left and a terminal on the right. Mouse-operated screenshot capture works. Display blanking and DPMS are disabled in the current session, and three login startup entries are enabled. Fresh-login application startup, portrait desktop and disabled DPMS were verified after a controlled reboot; exact window positioning, portrait login and idle locking remain pending. See the [local console closeout](../case-studies/2026-12-05-beelink-local-monitoring-console.md).
+The local Xfce desktop uses a portrait layout, with a terminal above Firefox. A fresh logout/login returned the intended window positions, with Zabbix and the AI-JAKK conversation available as browser tabs. Mouse-operated screenshot capture also works. Earlier checks verified disabled X11 blanking and DPMS; login-screen orientation, idle locking, and dashboard readability remain follow-up work.
 
-The next view should combine CPU, GPU and SSD temperature with host availability and telemetry freshness. Configure custom thresholds after collecting a baseline and reviewing the actual component limits. Use sustained conditions and recovery thresholds, and distinguish planned laptop sleep or maintenance from failures.
+A temporary Warning trigger generated an automatic problem email and a recovery email, both confirmed in the business mailbox. The temporary trigger was deleted afterward. The enabled notification action and email configuration were also found in the restored database.
 
-The SMART template supplies built-in triggers. No end-to-end notification delivery or problem/recovery test has been completed.
+This verifies the selected notification path. Real component-specific thresholds, sustained conditions, recovery thresholds, and stale-data triggers still need review. The SMART template provides built-in triggers, whose broader behavior requires separate validation. Do not intentionally overheat hardware for testing.
 
 ## Access and operating controls
 
-The SMART permission fix allows only exact version/discovery commands and read commands for the known NVMe drive. The main agent continues using its service account. New drives or changed command arguments require a deliberate permissions review.
+The SMART permission fix allows exact discovery/version commands and read commands for the known NVMe drive. The agent continues using its service account. New drives or changed arguments require a deliberate permissions review.
 
-The following controls remain acceptance work:
+Verified controls and recovery checks:
+
+- Zabbix server startup and dashboard availability passed a controlled reboot.
+- Fresh SSH logins succeeded over LAN and Tailscale from a separate workstation after reboot. The initial Tailscale delay remains unexplained; offsite access was not established.
+- Administration during email credential setup used an SSH tunnel.
+- A private database/configuration backup was copied to a separate computer, with all seven checksums verified on both copies.
+- PostgreSQL roles and the Zabbix database were restored into a temporary container with networking disabled. Selected records were checked, source checksums passed again, and the test container and volume were removed.
+
+Remaining acceptance work:
 
 - Confirm default administrator password replacement and appropriate frontend roles.
-- Configure browser HTTPS and review host firewall/SSH access while preserving existing authorized administration and services.
-- Configure authenticated, encrypted communication for remote agents, with access limited to required systems.
-- Keep administration private and validate approved offsite access separately.
-- Zabbix server startup and dashboard availability passed a controlled reboot; broader recovery and recurring power interruption investigation remain open.
-- Define configuration/database backups and perform an isolated restore test.
-- Monitor database growth and add an independent availability check, because the monitoring server cannot report its own complete outage.
+- Configure browser HTTPS and review firewall/SSH access.
+- Configure authenticated, encrypted remote-agent communication.
+- Validate approved offsite administration separately.
+- Investigate recurring unsafe power interruptions.
+- Establish recurring backup scheduling, retention, and a separately protected copy.
+- Test a complete Zabbix service rebuild from the backup.
+- Monitor database growth and add an independent availability check for a complete monitoring-server outage.
+
+The separate workstation-migration archive restore and external storage qualification remain open. The successful Zabbix database test does not establish either result.
 
 ## Implementation and verification tracker
 
 | Phase | Verified evidence | Still required |
 |---|---|---|
-| Server readiness | Native deployment completed and services were usable | Controlled reboot passed; recurring unsafe shutdown root cause remains open |
-| Monitoring platform | Database import completed; Nginx/PHP checks passed; frontend installed; server reported running | HTTPS/access review, backups and broader recovery checks; Zabbix startup persistence verified |
-| First host | Linux agent telemetry and green availability | Stale-data handling and remote-agent TLS for future hosts |
-| Thermal telemetry | CPU value in frontend; GPU agent test; SSD temperature in local SMART output | GPU item and explicit SSD frontend temperature confirmation |
-| Storage health | Restricted SMART permissions, successful discovery, linked template and populated health items | Review collected history and validate trigger behavior safely |
-| Local rack display | Xfce, browser/terminal split screen and screenshot button verified; login entries enabled | Fresh-login execution verified; window placement, portrait login, idle locking and widget review pending |
-| Additional hosts | Planned | Independent Windows, Linux workstation and macOS validation; assess Chromebook guest limitations separately |
-| Notifications | Planned; template triggers available | Select channel and verify problem/recovery delivery using a safe test |
-| Documentation | Deployment case study and public portfolio updated | Record subsequent outcomes without credentials or private identifiers |
-
-Do not intentionally overheat equipment to test an alert. Use a temporary safe threshold or a simulated item and restore the production setting after validation.
+| Server readiness | Native deployment, service persistence, and controlled-reboot recovery | Power-interruption investigation |
+| Monitoring platform | Usable frontend, server and database; database restoration into a separate instance | Complete service rebuild and access review |
+| First host | Linux telemetry and available agent | Stale-data handling; remote-agent TLS for future hosts |
+| Thermal telemetry | CPU, GPU, and NVMe values in Latest data | Baselines and real component-specific alert thresholds |
+| Storage health | Scoped SMART access, discovery, and populated health items | Continued history review and safe trigger validation |
+| Local display | Portrait window positioning restored after login; browser tabs and screenshot capture | Dashboard refinement, login-screen orientation, and idle locking |
+| Notifications | Automatic Warning problem and recovery emails received; test trigger deleted | Broader production-trigger and severity coverage |
+| Backups | Two copies; seven checksums passed; 230 tables restored with roles and selected records checked | Scheduling, retention, separately protected copy, and full service rebuild |
+| Additional hosts | Planned; administrative use of other workstations verified | Independent monitoring validation for each platform |
+| Documentation | Sanitized verification case study and linked summaries | Record later outcomes with the same evidence limits |
 
 ## Next session
 
-Start by verifying SSH socket/listener and authenticated remote access for the open interruption incident. Keep external storage deployment deferred. Then inspect SSD temperature in Latest data, add the GPU item and build the combined thermal view. Review the observed package/account-change alerts and validate notifications before adding more hosts.
+Review actual thermal alert thresholds and data freshness before expanding monitoring to more hosts. Plan recurring backups and an independent availability check. Continue the power-interruption investigation and keep external storage changes deferred until qualification. Dashboard refinement remains deferred.
 
 ## References
 
 - [Zabbix agent overview](https://www.zabbix.com/documentation/current/en/manual/concepts/agent)
 - [Zabbix encryption and security](https://www.zabbix.com/documentation/current/en/manual/security)
 - [SMART integration](https://www.zabbix.com/integrations/smart)
+- [PostgreSQL 18 backup tools](https://www.postgresql.org/docs/18/app-pgdump.html)
