@@ -31,3 +31,11 @@ Task tracking and sprint documentation are managed via Jira.
 ## Monitoring implementation and roadmap
 
 - [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, alerts and database recovery alongside remaining thresholds, additional hosts, access controls and backup scheduling.
+
+## December 7 engineering records
+
+- [Daily engineering log](docs/daily-logs/2026-12-07.md) — consolidated workday and follow-up assignments.
+- [Encrypted cloud backup and recovery](docs/case-studies/2026-12-07-cloud-backup-recovery.md) — test-only snapshot, restore and integrity validation.
+- [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) — cable replacement, least-privilege Windows firewall, kernel and application recovery.
+- [Network topology audit](docs/case-studies/2026-12-07-network-topology-audit.md) — physical tracing, negotiated speeds and unresolved redundant switch path.
+- [Infrastructure health SOP draft](docs/plans/fns-infrastructure-health-sop.md) — reusable checks and automation roadmap, not yet deployed.
