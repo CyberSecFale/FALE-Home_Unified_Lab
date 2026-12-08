@@ -24,6 +24,10 @@ Task tracking and sprint documentation are managed via Jira.
 
 - [Beelink monitoring, email alerts, and database recovery](docs/case-studies/2026-12-05-beelink-alerts-backup-recovery.md) — December 5 CPU/GPU/NVMe readings, post-reboot SSH, portrait login layout, automatic problem/recovery emails, two backup copies, and isolated PostgreSQL restoration verified; complete service rebuild remains untested.
 
+- [Directional SSH access incident](docs/case-studies/2026-12-05-tailnet-ssh-resolution.md) — December 5 least-privilege remediation, packet diagnostics and bidirectional Linux SSH verification.
+
+- [Cross-platform remote administration and secure monitoring](docs/case-studies/2026-12-06-cross-platform-remote-administration.md) — December 6 ChromeOS and macOS external-network SSH and Zabbix validation, security policy regression testing, audit evidence and visual architecture.
+
 ## Monitoring implementation and roadmap
 
 - [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, alerts and database recovery alongside remaining thresholds, additional hosts, access controls and backup scheduling.
