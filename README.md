@@ -145,7 +145,7 @@ flowchart TD
 | Multi-system home lab deployment | Operational |
 | Centralized Zabbix monitoring | Operational |
 | Server hardware temperature monitoring | Verified |
-| Cross-platform secure remote administration | Operational with outstanding connectivity issues |
+| Cross-platform secure remote administration | Mobile SSH and Zabbix verified; ChromeOS native routing issue remains open |
 | Gigabit network infrastructure | Verified |
 | Encrypted off-site backup infrastructure | Operational |
 | End-to-end backup and recovery pipeline | Verified |
@@ -156,7 +156,7 @@ flowchart TD
 | Complete application-level disaster recovery | Pending |
 | Expanded centralized host monitoring | In progress |
 
-*Status reflects documented testing and implementation as of December 8, 2026.*
+*Status reflects documented testing and implementation as of December 9, 2026.*
 
 </details>
 
@@ -205,6 +205,7 @@ Three copies across separate systems, including an off-site copy, establish the 
 
 | Case Study | Technical Focus |
 |---|---|
+| [Mobile remote access revalidation](docs/case-studies/2026-12-09-mobile-remote-access-validation.md) | Two mobile hotspots, ChromeOS SSH proxy, Zabbix and security audit |
 | [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) | Ethernet repair, firewall configuration and service verification |
 | [Network topology audit](docs/case-studies/2026-12-07-network-topology-audit.md) | Physical network tracing and negotiated link speeds |
 | [Cross-platform remote administration and secure monitoring](docs/case-studies/2026-12-06-cross-platform-remote-administration.md) | macOS, ChromeOS, SSH and Tailscale |
@@ -308,6 +309,7 @@ Future agent integrations remain research objectives and are not represented as 
 
 | Date | Engineering Record |
 |---|---|
+| December 9, 2026 | [Mobile remote access and security audit](docs/daily-logs/2026-12-09.md) |
 | December 8, 2026 | [Centralized backup implementation and recovery verification](docs/daily-logs/2026-12-08.md) |
 | December 7, 2026 | [Cloud storage, network repair and infrastructure maintenance](docs/daily-logs/2026-12-07.md) |
 
@@ -481,4 +483,4 @@ The FALE Home Unified Lab represents continuous professional development through
 
 **Operation LENNY | Building Today. Preparing for Tomorrow.**
 
-*Last updated: December 8, 2026*
+*Last updated: December 9, 2026*
