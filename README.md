@@ -39,3 +39,8 @@ Task tracking and sprint documentation are managed via Jira.
 - [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) — cable replacement, least-privilege Windows firewall, kernel and application recovery.
 - [Network topology audit](docs/case-studies/2026-12-07-network-topology-audit.md) — physical tracing, negotiated speeds and unresolved redundant switch path.
 - [Infrastructure health SOP draft](docs/plans/fns-infrastructure-health-sop.md) — reusable checks and automation roadmap, not yet deployed.
+
+## December 8 engineering records
+
+- [Daily engineering log](docs/daily-logs/2026-12-08.md) — health checks, backup execution and next-session priorities.
+- [Centralized encrypted project backup and recovery](docs/case-studies/2026-12-08-project-cloud-backup-recovery.md) — 9,812 files restored and verified with no differences; application-level recovery remains pending.
