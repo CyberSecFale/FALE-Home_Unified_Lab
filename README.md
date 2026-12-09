@@ -1,46 +1,484 @@
-# FALE-Home_Unified_Lab
-Unified Cybersecurity Lab tracking via Jira & GitHub | **Author Node: Kali Linux (T7 Persistence) on Mini PC**
+# FALE Home Unified Lab
 
-This repository contains the automation scripts and documentation for the FALE Enterprise Supply Chain Simulation.
+### FALE Network Solutions | Operation LENNY
 
-## Included Scripts
-* **watchman.sh**: Real-time directory monitoring for warehouse file changes.
-* **update_lab.sh**: Automated system maintenance and package updates for the Kali node.
+**Enterprise-Inspired IT Infrastructure | Cybersecurity | Systems Administration | AI Integration | Disaster Recovery**
 
-## Project Management
-Task tracking and sprint documentation are managed via Jira.
+![Status](https://img.shields.io/badge/Infrastructure-Operational-brightgreen)
+![Linux](https://img.shields.io/badge/Linux-Ubuntu-E95420)
+![Docker](https://img.shields.io/badge/Containers-Docker-2496ED)
+![Zabbix](https://img.shields.io/badge/Monitoring-Zabbix-D40000)
+![Restic](https://img.shields.io/badge/Backup-Restic-blue)
+![Security](https://img.shields.io/badge/Security-Continuous_Improvement-green)
 
-## Infrastructure and administration records
+---
 
-- [Home lab deployment and portable administration](docs/case-studies/2026-12-04-home-lab-deployment.md) — December 3 physical layout and December 4 Chromebook inventory; AOC local console and Chromebook-to-Beelink LAN SSH verified.
+## Project Overview
 
-- [Beelink display recovery and Chromebook SSH troubleshooting](docs/case-studies/2026-12-04-beelink-display-ssh-recovery.md) — December 4 service-state checks, Wi-Fi network correction, command diagnosis and authenticated remote access; original display cause remains unknown.
+The FALE Home Unified Lab is an evolving, hands-on IT infrastructure environment developed and maintained by Bobby Falero, founder of FALE Network Solutions.
 
-- [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) — December 4 native installation, CPU temperature collection and NVMe health monitoring verified; initial checkpoint; later temperature and alert verification is recorded below.
+Originally established as a cybersecurity and enterprise supply chain simulation lab, the environment has evolved into a multi-system infrastructure supporting:
 
-- [Beelink local monitoring console and session closeout](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) — December 5 UTC checkpoint: local Xfce desktop, Zabbix/terminal split screen and mouse-operated screenshots verified; login entries configured at that checkpoint; later portrait login positioning is recorded below.
+- Linux and Windows systems administration
+- Network infrastructure and troubleshooting
+- Centralized monitoring and observability
+- Secure cross-platform remote administration
+- Containerized applications
+- Local artificial intelligence workloads
+- Encrypted off-site cloud backups
+- Disaster recovery and integrity verification
+- Technical documentation and operational procedures
 
-- [Beelink reliability, service recovery and storage qualification](docs/case-studies/2026-12-05-beelink-reliability-storage.md) — December 5 controlled reboot and Zabbix startup verified; recurring unsafe interruption remains open; external storage and NAS qualification remain deferred.
+The lab serves as both an operational environment and a professional technical portfolio, demonstrating practical implementation, troubleshooting, security-conscious architecture, and documented recovery procedures.
 
-- [Beelink monitoring, email alerts, and database recovery](docs/case-studies/2026-12-05-beelink-alerts-backup-recovery.md) — December 5 CPU/GPU/NVMe readings, post-reboot SSH, portrait login layout, automatic problem/recovery emails, two backup copies, and isolated PostgreSQL restoration verified; complete service rebuild remains untested.
+**Website:** [FALE Network Solutions](https://falenetwork.com)
 
-- [Directional SSH access incident](docs/case-studies/2026-12-05-tailnet-ssh-resolution.md) — December 5 least-privilege remediation, packet diagnostics and bidirectional Linux SSH verification.
+---
 
-- [Cross-platform remote administration and secure monitoring](docs/case-studies/2026-12-06-cross-platform-remote-administration.md) — December 6 ChromeOS and macOS external-network SSH and Zabbix validation, security policy regression testing, audit evidence and visual architecture.
+## Featured Engineering Accomplishment
 
-## Monitoring implementation and roadmap
+### Centralized Encrypted Cloud Backup & Disaster Recovery
 
-- [Centralized hardware monitoring](docs/plans/centralized-hardware-monitoring.md) — first-host deployment is operational; tracks verified telemetry, alerts and database recovery alongside remaining thresholds, additional hosts, access controls and backup scheduling.
+**December 8, 2026**
 
-## December 7 engineering records
+Successfully implemented and validated a centralized backup and recovery workflow using Linux, SSH, Rsync, Restic, and Hetzner cloud storage.
 
-- [Daily engineering log](docs/daily-logs/2026-12-07.md) — consolidated workday and follow-up assignments.
-- [Encrypted cloud backup and recovery](docs/case-studies/2026-12-07-cloud-backup-recovery.md) — test-only snapshot, restore and integrity validation.
-- [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) — cable replacement, least-privilege Windows firewall, kernel and application recovery.
-- [Network topology audit](docs/case-studies/2026-12-07-network-topology-audit.md) — physical tracing, negotiated speeds and unresolved redundant switch path.
-- [Infrastructure health SOP draft](docs/plans/fns-infrastructure-health-sop.md) — reusable checks and automation roadmap, not yet deployed.
+| Metric | Verified Result |
+|---|---:|
+| Regular files backed up | 9,812 |
+| Original backup size | 371.997 MiB |
+| Additional cloud storage consumed | 130.888 MiB |
+| Storage reduction | 64.8% |
+| Backup duration | 1 minute, 50 seconds |
+| Restoration duration | 13 seconds |
+| Files verified | 9,812 / 9,812 |
+| Checksum discrepancies | 0 |
+| File-level recovery verification | PASS |
 
-## December 8 engineering records
+[Read the complete technical case study](docs/case-studies/2026-12-08-project-cloud-backup-recovery.md)
 
-- [Daily engineering log](docs/daily-logs/2026-12-08.md) — health checks, backup execution and next-session priorities.
-- [Centralized encrypted project backup and recovery](docs/case-studies/2026-12-08-project-cloud-backup-recovery.md) — 9,812 files restored and verified with no differences; application-level recovery remains pending.
+---
+
+## Infrastructure Architecture
+
+```mermaid
+flowchart TD
+    A[FALE Home Unified Lab]
+
+    A --> B[LENNY - AI and Development]
+    A --> C[CW-NODE01 - Infrastructure Server]
+    A --> D[CW001 - Windows Workstation]
+    A --> E[Portable Administration]
+
+    E --> F[Mackie - macOS]
+    E --> G[Chromie - ChromeOS]
+
+    C --> H[Zabbix Monitoring]
+    C --> I[PostgreSQL]
+    C --> J[Private Backup Staging]
+
+    B -->|SSH and Rsync| J
+    J --> K[Restic Encryption]
+    K --> L[Hetzner Cloud Storage]
+    L --> M[Isolated Recovery Testing]
+```
+
+*Logical infrastructure and backup workflow. Sensitive network addressing and security configurations are intentionally excluded.*
+
+---
+
+## Core Infrastructure
+
+<details>
+<summary><strong>Click to expand — Systems and Infrastructure</strong></summary>
+
+<br>
+
+| System | Operating System | Primary Role |
+|---|---|---|
+| LENNY | Ubuntu Linux | AI workstation, development and containerized applications |
+| CW-NODE01 | Ubuntu Linux | Centralized monitoring and backup server |
+| CW001 | Windows 11 | Windows administration and secondary workstation |
+| Mackie | macOS | Portable administration |
+| Chromie | ChromeOS / Linux | Portable administration and remote connectivity |
+| Flint 2 | OpenWrt-based firmware | Network infrastructure |
+| Hetzner Storage Box | Cloud storage | Encrypted off-site backup and recovery |
+
+</details>
+
+---
+
+## Technology Stack
+
+<details>
+<summary><strong>Click to expand — Technologies and Technical Skills</strong></summary>
+
+<br>
+
+| Category | Technologies |
+|---|---|
+| Operating Systems | Ubuntu, Windows, macOS, ChromeOS, Kali Linux |
+| Networking | Ethernet, TCP/IP, SSH, Tailscale |
+| Monitoring | Zabbix, Zabbix Agent 2, hardware telemetry |
+| Containers | Docker, Docker Compose, Nginx |
+| Databases | PostgreSQL, MariaDB |
+| Backup and Recovery | Restic, Rsync, SFTP, SHA-256 |
+| Artificial Intelligence | LM Studio, Open WebUI, local LLMs |
+| Development | Python, Bash, Git, GitHub |
+| Security | UFW, firewall policies, access controls, encryption |
+| Documentation | Markdown, Mermaid, technical reports, SOPs |
+| Project Management | GitHub, Jira |
+
+</details>
+
+---
+
+## Verified Engineering Milestones
+
+<details open>
+<summary><strong>Click to expand or collapse — Infrastructure Status</strong></summary>
+
+<br>
+
+| Engineering Milestone | Status |
+|---|---|
+| Multi-system home lab deployment | Operational |
+| Centralized Zabbix monitoring | Operational |
+| Server hardware temperature monitoring | Verified |
+| Cross-platform secure remote administration | Operational with outstanding connectivity issues |
+| Gigabit network infrastructure | Verified |
+| Encrypted off-site backup infrastructure | Operational |
+| End-to-end backup and recovery pipeline | Verified |
+| Project file restoration — 9,812 files | Passed |
+| PostgreSQL isolated restoration | Verified |
+| Local AI environment | Operational |
+| Automated backup scheduling | Planned |
+| Complete application-level disaster recovery | Pending |
+| Expanded centralized host monitoring | In progress |
+
+*Status reflects documented testing and implementation as of December 8, 2026.*
+
+</details>
+
+---
+
+## Engineering Case Studies
+
+### Backup & Disaster Recovery
+
+<details>
+<summary><strong>Click to expand — Backup, Storage and Recovery</strong></summary>
+
+<br>
+
+| Case Study | Technical Focus |
+|---|---|
+| [Centralized encrypted project backup and recovery](docs/case-studies/2026-12-08-project-cloud-backup-recovery.md) | Production project file backup and verified recovery |
+| [Encrypted cloud backup and recovery](docs/case-studies/2026-12-07-cloud-backup-recovery.md) | Restic repository initialization, encryption and test restoration |
+| [Beelink monitoring, email alerts and database recovery](docs/case-studies/2026-12-05-beelink-alerts-backup-recovery.md) | PostgreSQL backup and isolated restoration |
+| [Beelink reliability, service recovery and storage qualification](docs/case-studies/2026-12-05-beelink-reliability-storage.md) | Storage health and controlled service recovery |
+
+### Validated Backup Workflow
+
+```mermaid
+flowchart TD
+    A[LENNY - Original Data]
+    A -->|Encrypted SSH and Rsync| B[CW-NODE01 - Private Staging]
+    B --> C[Checksum Verification]
+    C --> D[Restic Encrypted Backup]
+    D --> E[Hetzner Off-site Storage]
+    E --> F[Isolated Restoration]
+    F --> G[File Integrity Verification]
+    G --> H[Recovery Validation]
+```
+
+Three copies across separate systems, including an off-site copy, establish the foundation of a 3-2-1 backup strategy. Media diversity, immutable retention, and complete application recovery remain additional objectives.
+
+</details>
+
+### Network Infrastructure & Security
+
+<details>
+<summary><strong>Click to expand — Networking and Secure Remote Access</strong></summary>
+
+<br>
+
+| Case Study | Technical Focus |
+|---|---|
+| [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) | Ethernet repair, firewall configuration and service verification |
+| [Network topology audit](docs/case-studies/2026-12-07-network-topology-audit.md) | Physical network tracing and negotiated link speeds |
+| [Cross-platform remote administration and secure monitoring](docs/case-studies/2026-12-06-cross-platform-remote-administration.md) | macOS, ChromeOS, SSH and Tailscale |
+| [Directional SSH access incident](docs/case-studies/2026-12-05-tailnet-ssh-resolution.md) | Packet diagnostics and least-privilege remediation |
+| [Beelink display recovery and Chromebook SSH troubleshooting](docs/case-studies/2026-12-04-beelink-display-ssh-recovery.md) | Connectivity troubleshooting and authenticated access |
+
+</details>
+
+### Monitoring & Observability
+
+<details>
+<summary><strong>Click to expand — Zabbix and Infrastructure Monitoring</strong></summary>
+
+<br>
+
+| Case Study | Technical Focus |
+|---|---|
+| [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) | Native monitoring installation and hardware telemetry |
+| [Beelink local monitoring console](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) | Xfce desktop, monitoring dashboard and local administration |
+| [Monitoring, email alerts and database recovery](docs/case-studies/2026-12-05-beelink-alerts-backup-recovery.md) | Alerts, CPU/GPU/NVMe monitoring and database recovery |
+| [Centralized hardware monitoring roadmap](docs/plans/centralized-hardware-monitoring.md) | Monitoring expansion and implementation planning |
+
+### Monitoring Objectives
+
+- CPU temperature
+- GPU temperature
+- NVMe temperature and storage health
+- Memory utilization
+- Disk utilization
+- Network availability
+- Service availability
+- Email problem and recovery notifications
+- Centralized dashboard visualization
+
+Monitoring coverage and alert validation are being expanded progressively.
+
+</details>
+
+### Systems Administration & Deployment
+
+<details>
+<summary><strong>Click to expand — Deployment and Systems Administration</strong></summary>
+
+<br>
+
+| Case Study | Technical Focus |
+|---|---|
+| [Home lab deployment and portable administration](docs/case-studies/2026-12-04-home-lab-deployment.md) | Physical infrastructure deployment and portable access |
+| [Beelink reliability and storage qualification](docs/case-studies/2026-12-05-beelink-reliability-storage.md) | Controlled reboot and service recovery |
+| [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) | Kernel maintenance and application recovery |
+
+</details>
+
+---
+
+## Artificial Intelligence Ecosystem
+
+<details>
+<summary><strong>Click to expand — Local AI and Future Agent Integration</strong></summary>
+
+<br>
+
+The FALE Home Unified Lab also supports an evolving local artificial intelligence environment centered around the LENNY workstation.
+
+### Current Technologies
+
+- LM Studio
+- Open WebUI
+- Local large language models
+- GPU-accelerated AI inference
+- Docker-based AI application deployment
+- AI-assisted development and documentation
+
+### AI Development & Research
+
+- Local AI assistants
+- Knowledge management
+- AI-assisted programming
+- Multi-agent collaboration
+- Hybrid local and cloud computing
+- Agent Stage / LZ4 research
+
+Future agent integrations remain research objectives and are not represented as completed deployments.
+
+### Dedicated AI Repository
+
+[Lenny-AI-Workstation](https://github.com/CyberSecFale/Lenny-AI-Workstation)
+
+</details>
+
+---
+
+## Daily Engineering Logs
+
+<details>
+<summary><strong>Click to expand — Chronological Engineering Records</strong></summary>
+
+<br>
+
+### December 2026
+
+| Date | Engineering Record |
+|---|---|
+| December 8, 2026 | [Centralized backup implementation and recovery verification](docs/daily-logs/2026-12-08.md) |
+| December 7, 2026 | [Cloud storage, network repair and infrastructure maintenance](docs/daily-logs/2026-12-07.md) |
+
+Engineering logs document hands-on activities, verified results, troubleshooting, and remaining assignments.
+
+</details>
+
+---
+
+## Standard Operating Procedures
+
+<details>
+<summary><strong>Click to expand — Operational Procedures and Implementation Plans</strong></summary>
+
+<br>
+
+| Documentation | Status |
+|---|---|
+| [Infrastructure health SOP](docs/plans/fns-infrastructure-health-sop.md) | Draft |
+| [Centralized hardware monitoring plan](docs/plans/centralized-hardware-monitoring.md) | In progress |
+| Automated backup procedures | Planned |
+| Disaster recovery procedures | In development |
+| Infrastructure maintenance scheduling | Planned |
+
+Procedures are evaluated and refined through practical testing before being classified as operational standards.
+
+</details>
+
+---
+
+## Development Roadmap
+
+<details>
+<summary><strong>Click to expand — Current and Future Objectives</strong></summary>
+
+<br>
+
+### Phase 1 — Infrastructure Foundation
+
+- [x] Multi-system lab deployment
+- [x] Linux and Windows administration
+- [x] Secure SSH connectivity
+- [x] Centralized monitoring server
+- [x] Gigabit network verification
+
+### Phase 2 — Backup & Disaster Recovery
+
+- [x] Encrypted cloud repository
+- [x] Secure workstation-to-server transfer
+- [x] Backup integrity verification
+- [x] Complete project file recovery
+- [ ] Database project backup and recovery
+- [ ] Application-level disaster recovery testing
+- [ ] Automated backup scheduling
+- [ ] Secure unattended authentication
+- [ ] Backup retention policies
+- [ ] Local staging encryption verification
+
+### Phase 3 — Monitoring & Security
+
+- [x] Zabbix server deployment
+- [x] Initial hardware monitoring
+- [x] Initial email alert testing
+- [ ] Resolve outstanding notification issues
+- [ ] Expand monitoring to additional systems
+- [ ] Review network segmentation
+- [ ] Evaluate managed switch infrastructure
+
+### Phase 4 — Automation & AI
+
+- [x] Local AI environment
+- [ ] Expanded Python automation
+- [ ] Automated infrastructure reporting
+- [ ] Hybrid AI computing
+- [ ] Multi-agent orchestration
+- [ ] Agent Stage / LZ4 research
+
+</details>
+
+---
+
+## Historical Projects
+
+<details>
+<summary><strong>Click to expand — Original Cybersecurity and Supply Chain Simulation</strong></summary>
+
+<br>
+
+The FALE Home Unified Lab originally began as an enterprise supply chain simulation and cybersecurity learning environment.
+
+### Original Author Node
+
+Kali Linux with T7 persistent storage running on a Mini PC.
+
+### Original Included Scripts
+
+- **watchman.sh:** Real-time directory monitoring for warehouse file changes.
+- **update_lab.sh:** Automated system maintenance and package updates for the Kali node.
+
+### Original Project Management
+
+Task tracking and sprint documentation were managed through Jira and GitHub.
+
+[View original scripts](Scripts/)
+
+These historical projects remain preserved as part of the lab's technical evolution.
+
+</details>
+
+---
+
+## Professional Portfolio
+
+Explore additional FALE Network Solutions and cybersecurity projects:
+
+| Repository | Focus |
+|---|---|
+| [FALE Home Unified Lab](https://github.com/CyberSecFale/FALE-Home_Unified_Lab) | IT infrastructure, networking, monitoring and disaster recovery |
+| [LENNY AI Workstation](https://github.com/CyberSecFale/Lenny-AI-Workstation) | AI workstation, hardware and local AI development |
+| [Cybersecurity Portfolio](https://github.com/CyberSecFale/cybersecurity-portfolio) | Cybersecurity education, assessments and technical skills |
+| [Cybersecurity Certifications](https://github.com/CyberSecFale/Cybersecurity-Certifications) | Professional training and certifications |
+| [CyberSecFale Profile](https://github.com/CyberSecFale) | Central professional portfolio |
+
+---
+
+## Security & Confidentiality
+
+Public documentation is intentionally sanitized to protect:
+
+- Authentication credentials
+- Private network addresses
+- Sensitive security configurations
+- Confidential client information
+- Proprietary application data
+- Private backup repository details
+
+Technical accomplishments are documented using verified results, sanitized terminal evidence, diagrams, and implementation summaries.
+
+Planned work is distinguished from completed and verified implementations.
+
+---
+
+## Author & Technical Collaboration
+
+**Bobby Falero**
+
+Founder | FALE Network Solutions
+
+Hands-on IT infrastructure development, systems administration, cybersecurity, networking, artificial intelligence integration, and technical problem-solving.
+
+**AI-JAKK**
+
+AI-assisted technical collaboration powered by ChatGPT (OpenAI), supporting research, troubleshooting, implementation planning, and technical documentation.
+
+Physical installations, command execution, configuration changes, and operational verification are performed by Bobby Falero.
+
+---
+
+## Project Philosophy
+
+> Build it. Understand it. Secure it. Test it. Document it.
+
+The FALE Home Unified Lab represents continuous professional development through practical experimentation, measurable results, and responsible infrastructure management.
+
+---
+
+**FALE Network Solutions**
+
+[Website](https://falenetwork.com) |
+[GitHub Portfolio](https://github.com/CyberSecFale)
+
+**Operation LENNY | Building Today. Preparing for Tomorrow.**
+
+*Last updated: December 8, 2026*
