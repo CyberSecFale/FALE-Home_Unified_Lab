@@ -154,7 +154,7 @@ flowchart TD
 | Local AI environment | Operational |
 | Automated backup scheduling | Planned |
 | Complete application-level disaster recovery | Pending |
-| Expanded centralized host monitoring | In progress |
+| Expanded centralized host monitoring | LENNY and CW-NODE01 available; further hosts pending |
 
 *Status reflects documented testing and implementation as of December 9, 2026.*
 
@@ -205,6 +205,7 @@ Three copies across separate systems, including an off-site copy, establish the 
 
 | Case Study | Technical Focus |
 |---|---|
+| [Linux Ethernet receive-drop analysis and protocol-level diagnostic validation](docs/case-studies/2026-12-09-linux-ethernet-receive-drop-analysis.md) | Layer 2 packet analysis, controlled experimentation and counter correlation |
 | [ISP escalation and third-party diagnostic validation](docs/case-studies/2026-12-09-spectrum-isp-escalation.md) | Network incident triage, Spectrum SCOPE findings, vendor escalation and monitoring roadmap |
 | [Mobile remote access revalidation](docs/case-studies/2026-12-09-mobile-remote-access-validation.md) | Two mobile hotspots, ChromeOS SSH proxy, Zabbix and security audit |
 | [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) | Ethernet repair, firewall configuration and service verification |
@@ -224,6 +225,7 @@ Three copies across separate systems, including an off-site copy, establish the 
 
 | Case Study | Technical Focus |
 |---|---|
+| [LENNY monitoring expansion and Ethernet diagnostic validation](docs/case-studies/2026-12-09-linux-ethernet-receive-drop-analysis.md) | Agent version alignment, discovery recovery and network baseline |
 | [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) | Native monitoring installation and hardware telemetry |
 | [Beelink local monitoring console](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) | Xfce desktop, monitoring dashboard and local administration |
 | [Monitoring, email alerts and database recovery](docs/case-studies/2026-12-05-beelink-alerts-backup-recovery.md) | Alerts, CPU/GPU/NVMe monitoring and database recovery |
@@ -310,7 +312,7 @@ Future agent integrations remain research objectives and are not represented as 
 
 | Date | Engineering Record |
 |---|---|
-| December 9, 2026 | [Mobile remote access and security audit](docs/daily-logs/2026-12-09.md) |
+| December 9, 2026 | [Mobile access, ISP escalation and evening NOC diagnostics](docs/daily-logs/2026-12-09.md) |
 | December 8, 2026 | [Centralized backup implementation and recovery verification](docs/daily-logs/2026-12-08.md) |
 | December 7, 2026 | [Cloud storage, network repair and infrastructure maintenance](docs/daily-logs/2026-12-07.md) |
 
