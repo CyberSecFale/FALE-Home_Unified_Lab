@@ -54,3 +54,7 @@ Private addressing, credentials and proprietary provider telemetry are excluded.
 - [December 9 — Mobile remote access revalidation](2026-12-09-mobile-remote-access-validation.md): verified the remote access foundation for Chromie's designated NOC role.
 - [December 9 — Daily engineering log](../daily-logs/2026-12-09.md): chronological record of the day's activities.
 - [Project overview and roadmap](../../README.md): portfolio index and implementation status.
+
+## Subsequent implementation — evening session
+
+[LENNY monitoring expansion and protocol-level receive-drop analysis](2026-12-09-linux-ethernet-receive-drop-analysis.md) documents the first additional monitored host and a controlled local network diagnostic experiment. This is progress toward the monitoring roadmap, not confirmation of the provider-side fault or completion of WAN and UPS monitoring.
