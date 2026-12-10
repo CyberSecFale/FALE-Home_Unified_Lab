@@ -100,7 +100,7 @@ flowchart TD
 | CW-NODE01 | Ubuntu Linux | Centralized monitoring and backup server |
 | CW001 | Windows 11 | Windows administration and secondary workstation |
 | Mackie | macOS | Portable administration |
-| Chromie | ChromeOS / Linux | Portable administration and remote connectivity |
+| Chromie | ChromeOS / Linux | FNS Mobile NOC Terminal (designated); remote monitoring and administration |
 | Flint 2 | OpenWrt-based firmware | Network infrastructure |
 | Hetzner Storage Box | Cloud storage | Encrypted off-site backup and recovery |
 
@@ -205,6 +205,7 @@ Three copies across separate systems, including an off-site copy, establish the 
 
 | Case Study | Technical Focus |
 |---|---|
+| [ISP escalation and third-party diagnostic validation](docs/case-studies/2026-12-09-spectrum-isp-escalation.md) | Network incident triage, Spectrum SCOPE findings, vendor escalation and monitoring roadmap |
 | [Mobile remote access revalidation](docs/case-studies/2026-12-09-mobile-remote-access-validation.md) | Two mobile hotspots, ChromeOS SSH proxy, Zabbix and security audit |
 | [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) | Ethernet repair, firewall configuration and service verification |
 | [Network topology audit](docs/case-studies/2026-12-07-network-topology-audit.md) | Physical network tracing and negotiated link speeds |
@@ -375,6 +376,7 @@ Procedures are evaluated and refined through practical testing before being clas
 - [x] Initial email alert testing
 - [ ] Resolve outstanding notification issues
 - [ ] Expand monitoring to additional systems
+- [ ] Expand WAN monitoring, event correlation and UPS telemetry; validate mobile NOC workflows
 - [ ] Review network segmentation
 - [ ] Evaluate managed switch infrastructure
 
