@@ -58,3 +58,7 @@ Operator screenshots show live Zabbix on the iPhone hotspot at 17:21 CST (21.36%
 - Schedule Linux maintenance and monitoring notification verification separately.
 
 **Engineering principle:** Test actual access, preserve least privilege, document verified results.
+
+## Related engineering milestone — December 9
+
+See [ISP escalation and third-party diagnostic validation](2026-12-09-spectrum-isp-escalation.md) for the monitoring roadmap and designation of Chromie as the FNS Mobile NOC Terminal, building on the remote access validated here.
