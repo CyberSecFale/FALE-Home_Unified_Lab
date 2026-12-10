@@ -141,3 +141,7 @@ Public documentation omits credentials, login identifiers, private LAN/overlay a
 - [Agent 2 built-in plugins](https://www.zabbix.com/documentation/8.0/en/manual/concepts/agent2/builtin_plugins)
 
 These references describe product behavior; validation of this host is limited to the observations above.
+
+## Subsequent engineering milestone — December 9
+
+The [ISP escalation and third-party diagnostic validation case study](2026-12-09-spectrum-isp-escalation.md) records how a later WAN incident informed plans for expanded Zabbix monitoring, event correlation and UPS telemetry. These are planned extensions of the monitoring foundation, not retroactive claims of implementation.
