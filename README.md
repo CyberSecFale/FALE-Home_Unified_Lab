@@ -35,6 +35,10 @@ The lab serves as both an operational environment and a professional technical p
 
 ---
 
+## Latest operational milestone — December 10, 2026
+
+Two connected incidents demonstrate the transition from infrastructure deployment to live NOC operations: [browser memory optimization](docs/case-studies/2026-12-10-browser-memory-optimization.md) and [NVIDIA driver remediation and controlled recovery](docs/case-studies/2026-12-10-nvidia-driver-recovery.md). Used RAM fell from 22 to 8.1 GiB before reboot; after the controlled restart the driver mismatch was resolved, monitored services resumed, and the operator confirmed normal responsiveness. [Daily engineering log](docs/daily-logs/2026-12-10.md).
+
 ## Featured Engineering Accomplishment
 
 ### Centralized Encrypted Cloud Backup & Disaster Recovery
@@ -156,7 +160,7 @@ flowchart TD
 | Complete application-level disaster recovery | Pending |
 | Expanded centralized host monitoring | LENNY and CW-NODE01 available; further hosts pending |
 
-*Status reflects documented testing and implementation as of December 9, 2026.*
+*Status reflects documented testing and implementation as of December 10, 2026.*
 
 </details>
 
@@ -225,6 +229,8 @@ Three copies across separate systems, including an off-site copy, establish the 
 
 | Case Study | Technical Focus |
 |---|---|
+| [Browser memory optimization and Zabbix alert triage](docs/case-studies/2026-12-10-browser-memory-optimization.md) | Resource pressure analysis and controlled application isolation |
+| [NVIDIA driver remediation and infrastructure recovery](docs/case-studies/2026-12-10-nvidia-driver-recovery.md) | Independent restart detection and service validation |
 | [LENNY monitoring expansion and Ethernet diagnostic validation](docs/case-studies/2026-12-09-linux-ethernet-receive-drop-analysis.md) | Agent version alignment, discovery recovery and network baseline |
 | [Zabbix deployment and Beelink hardware monitoring](docs/case-studies/2026-12-04-zabbix-beelink-monitoring.md) | Native monitoring installation and hardware telemetry |
 | [Beelink local monitoring console](docs/case-studies/2026-12-05-beelink-local-monitoring-console.md) | Xfce desktop, monitoring dashboard and local administration |
@@ -256,6 +262,8 @@ Monitoring coverage and alert validation are being expanded progressively.
 
 | Case Study | Technical Focus |
 |---|---|
+| [NVIDIA driver remediation and controlled restart](docs/case-studies/2026-12-10-nvidia-driver-recovery.md) | Kernel maintenance, driver alignment and user acceptance |
+| [Browser memory optimization](docs/case-studies/2026-12-10-browser-memory-optimization.md) | Linux diagnostics and resource recovery |
 | [Home lab deployment and portable administration](docs/case-studies/2026-12-04-home-lab-deployment.md) | Physical infrastructure deployment and portable access |
 | [Beelink reliability and storage qualification](docs/case-studies/2026-12-05-beelink-reliability-storage.md) | Controlled reboot and service recovery |
 | [Network repair and controlled service recovery](docs/case-studies/2026-12-07-network-service-recovery.md) | Kernel maintenance and application recovery |
@@ -312,6 +320,7 @@ Future agent integrations remain research objectives and are not represented as 
 
 | Date | Engineering Record |
 |---|---|
+| December 10, 2026 | [Browser memory optimization and NVIDIA recovery](docs/daily-logs/2026-12-10.md) |
 | December 9, 2026 | [Mobile access, ISP escalation and evening NOC diagnostics](docs/daily-logs/2026-12-09.md) |
 | December 8, 2026 | [Centralized backup implementation and recovery verification](docs/daily-logs/2026-12-08.md) |
 | December 7, 2026 | [Cloud storage, network repair and infrastructure maintenance](docs/daily-logs/2026-12-07.md) |
@@ -487,4 +496,4 @@ The FALE Home Unified Lab represents continuous professional development through
 
 **Operation LENNY | Building Today. Preparing for Tomorrow.**
 
-*Last updated: December 9, 2026*
+*Last updated: December 10, 2026*
