@@ -14,3 +14,7 @@ Post-reboot LAN: Linux workstation 0.143 ms, Windows workstation 0.471 ms; inter
 
 ## Outcome
 Physical link and scoped Windows monitoring repaired; controlled recovery verified. Earlier unexpected power interruptions remain a separate unresolved incident. No further reboot required for this checkpoint.
+
+## Subsequent engineering milestone — December 9
+
+See [ISP escalation and third-party diagnostic validation](2026-12-09-spectrum-isp-escalation.md) for a separate later incident involving provider-side diagnostics. The December 7 recovery provides a prior local connectivity baseline, not proof of the later incident's cause.
