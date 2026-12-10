@@ -8,3 +8,7 @@ Bobby traced physical cables and reconciled them with router and managed-switch 
 - Managed switch model TL-SG108E identified; firmware review, VLAN and loop prevention inspection, actual uplink utilization and Netgear isolation remain pending. Do not force link speeds or run disruptive cable tests without approval.
 
 Public record omits private addresses, MACs and detailed patch-panel routing. Internal inventory retains exact port mapping. Next: verify Netgear has no dependent devices, disconnect redundant links one at a time with local access, repeat baseline and document results.
+
+## Subsequent engineering milestone — December 9
+
+See [ISP escalation and third-party diagnostic validation](2026-12-09-spectrum-isp-escalation.md) for the later WAN incident and provider coordination. The topology audit supplies local diagnostic context; it does not establish the ISP incident's root cause.
