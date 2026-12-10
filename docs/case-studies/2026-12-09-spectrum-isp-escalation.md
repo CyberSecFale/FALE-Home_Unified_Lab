@@ -45,3 +45,12 @@ The incident informed the following planned improvements, not completed deployme
 Incident triage, network diagnostics, evidence collection, vendor coordination, escalation, observability planning and disciplined technical reporting.
 
 Private addressing, credentials and proprietary provider telemetry are excluded. No claim of confirmed root cause or completed monitoring expansion is made.
+
+## Related engineering milestones
+
+- [December 4 — Zabbix deployment and hardware monitoring](2026-12-04-zabbix-beelink-monitoring.md): established the monitoring foundation for planned WAN and power telemetry.
+- [December 7 — Network topology audit](2026-12-07-network-topology-audit.md): documented the local network path and its diagnostic limits.
+- [December 7 — Network incident and controlled service recovery](2026-12-07-network-service-recovery.md): established a prior connectivity baseline and demonstrated local fault isolation.
+- [December 9 — Mobile remote access revalidation](2026-12-09-mobile-remote-access-validation.md): verified the remote access foundation for Chromie's designated NOC role.
+- [December 9 — Daily engineering log](../daily-logs/2026-12-09.md): chronological record of the day's activities.
+- [Project overview and roadmap](../../README.md): portfolio index and implementation status.
