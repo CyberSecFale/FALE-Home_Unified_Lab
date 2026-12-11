@@ -35,7 +35,11 @@ The lab serves as both an operational environment and a professional technical p
 
 ---
 
-## Latest operational milestone — December 10, 2026
+## Latest operational milestone — December 11, 2026
+
+**Business application archive recovery — PASS (100% verified).** A working client deployment was preserved, securely transferred to a secondary server, backed up offsite with Restic and restored in four seconds. Both selected files verified and original, staged and restored SHA-256 fingerprints matched. [Read the case study](docs/case-studies/2026-12-11-business-application-disaster-recovery.md). Isolated application redeployment remains a separate objective.
+
+### December 10 infrastructure milestones
 
 Two connected incidents demonstrate the transition from infrastructure deployment to live NOC operations: [browser memory optimization](docs/case-studies/2026-12-10-browser-memory-optimization.md) and [NVIDIA driver remediation and controlled recovery](docs/case-studies/2026-12-10-nvidia-driver-recovery.md). Used RAM fell from 22 to 8.1 GiB before reboot; after the controlled restart the driver mismatch was resolved, monitored services resumed, and the operator confirmed normal responsiveness. [Daily engineering log](docs/daily-logs/2026-12-10.md).
 
@@ -157,10 +161,11 @@ flowchart TD
 | PostgreSQL isolated restoration | Verified |
 | Local AI environment | Operational |
 | Automated backup scheduling | Planned |
-| Complete application-level disaster recovery | Pending |
+| Business application archive recovery — 2/2 files | Passed (100%) |
+| Complete application-level disaster recovery | Isolated redeployment pending |
 | Expanded centralized host monitoring | LENNY and CW-NODE01 available; further hosts pending |
 
-*Status reflects documented testing and implementation as of December 10, 2026.*
+*Status reflects documented testing and implementation as of December 11, 2026.*
 
 </details>
 
@@ -177,6 +182,7 @@ flowchart TD
 
 | Case Study | Technical Focus |
 |---|---|
+| [Business application archive recovery](docs/case-studies/2026-12-11-business-application-disaster-recovery.md) | Live deployment preservation, encrypted offsite recovery and 100% file verification |
 | [Centralized encrypted project backup and recovery](docs/case-studies/2026-12-08-project-cloud-backup-recovery.md) | Production project file backup and verified recovery |
 | [Encrypted cloud backup and recovery](docs/case-studies/2026-12-07-cloud-backup-recovery.md) | Restic repository initialization, encryption and test restoration |
 | [Beelink monitoring, email alerts and database recovery](docs/case-studies/2026-12-05-beelink-alerts-backup-recovery.md) | PostgreSQL backup and isolated restoration |
@@ -320,7 +326,8 @@ Future agent integrations remain research objectives and are not represented as 
 
 | Date | Engineering Record |
 |---|---|
-| December 10, 2026 | [Browser memory optimization and NVIDIA recovery](docs/daily-logs/2026-12-10.md) |
+| December 11, 2026 | [Recovery documentation and stakeholder review](docs/daily-logs/2026-12-11.md) |
+| December 10, 2026 | [Browser memory optimization, NVIDIA recovery and evening archive recovery](docs/daily-logs/2026-12-10.md) |
 | December 9, 2026 | [Mobile access, ISP escalation and evening NOC diagnostics](docs/daily-logs/2026-12-09.md) |
 | December 8, 2026 | [Centralized backup implementation and recovery verification](docs/daily-logs/2026-12-08.md) |
 | December 7, 2026 | [Cloud storage, network repair and infrastructure maintenance](docs/daily-logs/2026-12-07.md) |
@@ -496,4 +503,4 @@ The FALE Home Unified Lab represents continuous professional development through
 
 **Operation LENNY | Building Today. Preparing for Tomorrow.**
 
-*Last updated: December 10, 2026*
+*Last updated: December 11, 2026*
