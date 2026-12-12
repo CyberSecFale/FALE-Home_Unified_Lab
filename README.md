@@ -39,6 +39,10 @@ The lab serves as both an operational environment and a professional technical p
 
 **Business application archive recovery — PASS (100% verified).** A working client deployment was preserved, securely transferred to a secondary server, backed up offsite with Restic and restored in four seconds. Both selected files verified and original, staged and restored SHA-256 fingerprints matched. [Read the case study](docs/case-studies/2026-12-11-business-application-disaster-recovery.md). Isolated application redeployment remains a separate objective.
 
+### December 11 — Second Shift: SAMMY–LZ4
+
+**Working mobile AI proof of concept.** Secure 5G monitoring and private local AI access, two-way voice, and mobile-to-desktop shared conversation history verified. [Read the standalone Second Shift report](https://github.com/CyberSecFale/Lenny-AI-Workstation/blob/main/docs/sammy-lz4/reports/2026-12-11-second-shift.md). Native app development, automatic handoff and production reliability remain pending.
+
 ### December 10 infrastructure milestones
 
 Two connected incidents demonstrate the transition from infrastructure deployment to live NOC operations: [browser memory optimization](docs/case-studies/2026-12-10-browser-memory-optimization.md) and [NVIDIA driver remediation and controlled recovery](docs/case-studies/2026-12-10-nvidia-driver-recovery.md). Used RAM fell from 22 to 8.1 GiB before reboot; after the controlled restart the driver mismatch was resolved, monitored services resumed, and the operator confirmed normal responsiveness. [Daily engineering log](docs/daily-logs/2026-12-10.md).
@@ -326,7 +330,7 @@ Future agent integrations remain research objectives and are not represented as 
 
 | Date | Engineering Record |
 |---|---|
-| December 11, 2026 | [Recovery documentation and stakeholder review](docs/daily-logs/2026-12-11.md) |
+| December 11, 2026 | [Recovery documentation, stakeholder review and Second Shift mobile AI integration](docs/daily-logs/2026-12-11.md) |
 | December 10, 2026 | [Browser memory optimization, NVIDIA recovery and evening archive recovery](docs/daily-logs/2026-12-10.md) |
 | December 9, 2026 | [Mobile access, ISP escalation and evening NOC diagnostics](docs/daily-logs/2026-12-09.md) |
 | December 8, 2026 | [Centralized backup implementation and recovery verification](docs/daily-logs/2026-12-08.md) |
