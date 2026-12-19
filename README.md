@@ -330,6 +330,9 @@ Future agent integrations remain research objectives and are not represented as 
 
 | Date | Engineering Record |
 |---|---|
+| December 18–19, 2026 | [Backup recovery, encrypted storage and NOC engineering](docs/daily-logs/2026-12-18.md) |
+| December 17, 2026 | [Second Shift — Investigating an incomplete Windows backup](docs/daily-logs/2026-12-17.md) |
+| December 16–17, 2026 | [NOC monitoring, automatic printing and backup verification](docs/daily-logs/2026-12-16.md) |
 | December 15–16, 2026 | [Second Shift — GitHub traffic, repair intake and manual print verification](docs/daily-logs/2026-12-15.md) |
 | December 11, 2026 | [Recovery documentation, stakeholder review and Second Shift mobile AI integration](docs/daily-logs/2026-12-11.md) |
 | December 10, 2026 | [Browser memory optimization, NVIDIA recovery and evening archive recovery](docs/daily-logs/2026-12-10.md) |
