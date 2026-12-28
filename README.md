@@ -35,7 +35,25 @@ The lab serves as both an operational environment and a professional technical p
 
 ---
 
-## Latest operational milestone — December 11, 2026
+## Remote Visual Monitoring & Two-Way Audio
+
+**December 26, 2026 — Dual-camera image delivery verified.**
+
+I configured a private, on-demand camera dashboard on LENNY and verified two simultaneous camera views on MACKIE through an authenticated SSH tunnel. No public camera exposure or additional hardware purchase was required for this deployment.
+
+| Capability | Status |
+|---|---|
+| Private camera dashboard and SSH transport | Verified |
+| Camera 1 and Camera 2 simultaneous image delivery | Verified |
+| Extended playback and recovery testing | Pending |
+| On-demand microphone listening and push-to-talk | Proposed |
+| CW001 camera integration | Pending |
+
+[Read the visual engineering case study](docs/case-studies/2026-12-26-remote-visual-monitoring.md) — architecture, troubleshooting, verification, privacy controls and audio roadmap.
+
+---
+
+## Earlier operational milestone — December 11, 2026
 
 **Business application archive recovery — PASS (100% verified).** A working client deployment was preserved, securely transferred to a secondary server, backed up offsite with Restic and restored in four seconds. Both selected files verified and original, staged and restored SHA-256 fingerprints matched. [Read the case study](docs/case-studies/2026-12-11-business-application-disaster-recovery.md). Isolated application redeployment remains a separate objective.
 
@@ -511,4 +529,4 @@ The FALE Home Unified Lab represents continuous professional development through
 
 **Operation LENNY | Building Today. Preparing for Tomorrow.**
 
-*Last updated: December 16, 2026*
+*Last updated: December 26, 2026*
