@@ -348,6 +348,7 @@ Future agent integrations remain research objectives and are not represented as 
 
 | Date | Engineering Record |
 |---|---|
+| December 30, 2026 | [Event recording with audio and a mobile notification test](docs/daily-logs/2026-12-30.md) |
 | December 18–19, 2026 | [Backup recovery, encrypted storage and NOC engineering](docs/daily-logs/2026-12-18.md) |
 | December 17, 2026 | [Second Shift — Investigating an incomplete Windows backup](docs/daily-logs/2026-12-17.md) |
 | December 16–17, 2026 | [NOC monitoring, automatic printing and backup verification](docs/daily-logs/2026-12-16.md) |
